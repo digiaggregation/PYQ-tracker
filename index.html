@@ -1,0 +1,2397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GATE/ESE PYQ Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;
+  --color-surface-offset:#f3f0ec;--color-border:#d4d1ca;--color-divider:#dcd9d5;
+  --color-text:#28251d;--color-text-muted:#7a7974;--color-text-faint:#bab9b4;
+  --color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-highlight:#cedcd8;
+  --color-success:#437a22;--color-success-hover:#2e5c10;--color-success-highlight:#d4dfcc;
+  --color-warning:#964219;--color-warning-highlight:#ddcfc6;
+  --color-error:#a12c7b;--color-error-highlight:#e0ced7;
+  --color-blue:#006494;--color-blue-highlight:#c6d8e4;
+  --color-orange:#da7101;--color-orange-highlight:#e7d7c4;
+  --color-gold:#d19900;--color-gold-highlight:#e9e0c6;
+  --color-purple:#7a39bb;--color-purple-highlight:#dacfde;
+  --color-surface-dynamic:#e6e4df;
+  --shadow-sm:0 1px 2px oklch(0.2 0.01 80/0.06);
+  --shadow-md:0 4px 12px oklch(0.2 0.01 80/0.08);
+  --shadow-lg:0 12px 32px oklch(0.2 0.01 80/0.12);
+  --radius-sm:0.375rem;--radius-md:0.5rem;--radius-lg:0.75rem;--radius-xl:1rem;--radius-full:9999px;
+  --text-xs:clamp(0.75rem,0.7rem+0.25vw,0.875rem);
+  --text-sm:clamp(0.875rem,0.8rem+0.35vw,1rem);
+  --text-base:clamp(1rem,0.95rem+0.25vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem+0.75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem+1.25vw,2.25rem);
+  --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;
+  --space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;
+  --transition:180ms cubic-bezier(0.16,1,0.3,1);
+  --font-body:'Inter','Helvetica Neue',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+[data-theme="dark"]{
+  --color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;
+  --color-surface-offset:#1d1c1a;--color-border:#393836;--color-divider:#262523;
+  --color-text:#cdccca;--color-text-muted:#797876;--color-text-faint:#5a5957;
+  --color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-highlight:#313b3b;
+  --color-success:#6daa45;--color-success-hover:#4d8f25;--color-success-highlight:#3a4435;
+  --color-warning:#bb653b;--color-warning-highlight:#564942;
+  --color-error:#d163a7;--color-error-highlight:#4c3d46;
+  --color-blue:#5591c7;--color-blue-highlight:#3a4550;
+  --color-orange:#fdab43;--color-orange-highlight:#564b3e;
+  --color-gold:#e8af34;--color-gold-highlight:#4d4332;
+  --color-purple:#a86fdf;--color-purple-highlight:#4e4652;
+  --color-surface-dynamic:#2d2c2a;
+  --shadow-sm:0 1px 2px oklch(0 0 0/0.2);
+  --shadow-md:0 4px 12px oklch(0 0 0/0.3);
+  --shadow-lg:0 12px 32px oklch(0 0 0/0.4);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  --color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;
+  --color-surface-offset:#1d1c1a;--color-border:#393836;--color-divider:#262523;
+  --color-text:#cdccca;--color-text-muted:#797876;--color-text-faint:#5a5957;
+  --color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-highlight:#313b3b;
+  --color-success:#6daa45;--color-success-hover:#4d8f25;--color-success-highlight:#3a4435;
+  --color-warning:#bb653b;--color-warning-highlight:#564942;
+  --color-error:#d163a7;--color-error-highlight:#4c3d46;
+  --color-blue:#5591c7;--color-blue-highlight:#3a4550;
+  --color-orange:#fdab43;--color-orange-highlight:#564b3e;
+  --color-gold:#e8af34;--color-gold-highlight:#4d4332;
+  --color-purple:#a86fdf;--color-purple-highlight:#4e4652;
+  --color-surface-dynamic:#2d2c2a;
+  --shadow-sm:0 1px 2px oklch(0 0 0/0.2);
+  --shadow-md:0 4px 12px oklch(0 0 0/0.3);
+  --shadow-lg:0 12px 32px oklch(0 0 0/0.4);
+}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-sm);color:var(--color-text);background:var(--color-bg);display:flex;flex-direction:column}
+img,svg{display:block;max-width:100%}
+button{cursor:pointer;background:none;border:none;font:inherit;color:inherit}
+input,select,textarea{font:inherit;color:inherit}
+table{border-collapse:collapse;width:100%}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:var(--radius-sm)}
+a,button,[role="button"],input,select,textarea{transition:color var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.app{display:grid;grid-template-columns:240px 1fr;grid-template-rows:auto 1fr;min-height:100dvh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-3) var(--space-6);border-bottom:1px solid var(--color-divider);background:var(--color-surface);position:sticky;top:0;z-index:100}
+.sidebar{border-right:1px solid var(--color-divider);background:var(--color-surface);padding:var(--space-4) 0;overflow-y:auto;overflow-x: hidden;position:sticky;top:52px;height:calc(100dvh - 52px)}
+.main{padding:var(--space-6);overflow-y:auto;background:var(--color-bg)}
+.logo{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);font-weight:700;color:var(--color-text);letter-spacing:-.01em}
+.logo svg{color:var(--color-primary)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:var(--space-2)}
+.theme-toggle{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-md);color:var(--color-text-muted)}
+.theme-toggle:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.exam-badge{display:flex;gap:var(--space-1);padding:var(--space-1) var(--space-2);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-full);font-size:var(--text-xs);color:var(--color-text-muted)}
+.exam-dot{width:8px;height:8px;border-radius:50%;align-self:center}
+.sidebar-label{font-size:var(--text-xs);font-weight:600;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.06em;padding:var(--space-2) var(--space-3) var(--space-1);display:block}
+.nav-item{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);font-size:var(--text-sm);color:var(--color-text-muted);cursor:pointer;width:100%;transition:background var(--transition),color var(--transition);margin:1px var(--space-2)}
+.nav-item:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.nav-item.active{background:var(--color-primary-highlight);color:var(--color-primary)}
+.nav-count{margin-left:auto;font-size:var(--text-xs);background:var(--color-surface-dynamic);color:var(--color-text-muted);padding:1px 7px;border-radius:var(--radius-full);font-variant-numeric:tabular-nums}
+.sidebar-divider{height:1px;background:var(--color-divider);margin:var(--space-3) var(--space-3)}
+.subject-pill{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);cursor:pointer;transition:all var(--transition);margin:2px var(--space-3);border:1px solid var(--color-border);color:var(--color-text-muted);background:var(--color-surface-offset);width:calc(100% - 24px)}
+.subject-pill:hover{filter:brightness(1.1)}
+.view{display:none}
+.view.active{display:block}
+.page-header{margin-bottom:var(--space-6)}
+.page-title{font-size:var(--text-xl);font-weight:700;letter-spacing:-.02em;color:var(--color-text);margin-bottom:var(--space-1)}
+.page-subtitle{font-size:var(--text-sm);color:var(--color-text-muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+.kpi-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-sm)}
+.kpi-label{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:500;margin-bottom:var(--space-2)}
+.kpi-value{font-size:var(--text-lg);font-weight:700;font-variant-numeric:tabular-nums;color:var(--color-text);line-height:1}
+.kpi-sub{font-size:var(--text-xs);color:var(--color-text-faint);margin-top:var(--space-1)}
+.kpi-accent{width:3px;height:24px;border-radius:var(--radius-full);float:right;margin-top:2px}
+.section-card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-5);box-shadow:var(--shadow-sm)}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-4)}
+.section-title{font-size:var(--text-base);font-weight:600;color:var(--color-text)}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-4)}
+.form-full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:var(--space-1)}
+.field label{font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.04em}
+.field input,.field select,.field textarea{background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--color-primary);box-shadow:0 0 0 3px color-mix(in oklch,var(--color-primary) 15%,transparent)}
+.field textarea{resize:vertical;min-height:72px}
+.field-hint{font-size:var(--text-xs);color:var(--color-text-faint)}
+.difficulty-group{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.diff-btn{padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;border:1px solid var(--color-border);background:var(--color-surface-offset);color:var(--color-text-muted);cursor:pointer;transition:all var(--transition)}
+.diff-btn.active-easy{background:var(--color-success-highlight);color:var(--color-success);border-color:var(--color-success)}
+.diff-btn.active-medium{background:var(--color-warning-highlight);color:var(--color-warning);border-color:var(--color-warning)}
+.diff-btn.active-hard{background:var(--color-error-highlight);color:var(--color-error);border-color:var(--color-error)}
+.subject-grid{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.subject-check{display:flex;align-items:center;gap:var(--space-1);padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;cursor:pointer;border:1px solid;transition:all var(--transition)}
+.subject-check input{display:none}
+.exam-toggle{display:flex;background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:3px;gap:3px;width: fit-content}
+.exam-toggle-btn{padding:var(--space-1) var(--space-4);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;cursor:pointer;transition:all var(--transition);color:var(--color-text-muted)}
+.exam-toggle-btn.active[data-exam="GATE"]{background:var(--color-primary);color:#fff}
+.exam-toggle-btn.active[data-exam="ESE"]{background:var(--color-orange);color:#fff}
+.exam-toggle-btn.active[data-exam="BOTH"]{background:var(--color-purple);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:all var(--transition)}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.btn-ghost{background:transparent;color:var(--color-text-muted);border:1px solid var(--color-border)}
+.btn-ghost:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.btn-sm{padding:var(--space-1) var(--space-3);font-size:var(--text-xs)}
+.btn-icon{width:32px;height:32px;padding:0;justify-content:center;align-items:center;border-radius:var(--radius-md)}
+.table-wrap{overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--color-border)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.05em;padding:var(--space-3) var(--space-4);background:var(--color-surface-offset);text-align:left;white-space:nowrap;border-bottom:1px solid var(--color-border)}
+.data-table td{font-size:var(--text-sm);padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-divider);vertical-align:middle;font-variant-numeric:tabular-nums}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--color-surface-offset)}
+.data-table .mono{font-family:var(--font-mono);font-size:var(--text-xs)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600;white-space:nowrap}
+.badge-gate{background:var(--color-primary-highlight);color:var(--color-primary)}
+.badge-ese{background:var(--color-orange-highlight);color:var(--color-orange)}
+.badge-both{background:var(--color-purple-highlight);color:var(--color-purple)}
+.badge-easy{background:var(--color-success-highlight);color:var(--color-success)}
+.badge-medium{background:var(--color-warning-highlight);color:var(--color-warning)}
+.badge-hard{background:var(--color-error-highlight);color:var(--color-error)}
+.progress-bar{height:6px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;margin-top:var(--space-2)}
+.progress-fill{height:100%;border-radius:var(--radius-full);transition:width .4s ease}
+.subject-stat-row{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-divider)}
+.subject-stat-row:last-child{border-bottom:none}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--space-16) var(--space-8);color:var(--color-text-muted)}
+.empty p{max-width:36ch;font-size:var(--text-sm)}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:120px;padding-bottom:var(--space-4);border-bottom:1px solid var(--color-divider)}
+.bar-col{display:flex;flex-direction:column;align-items:center;gap:var(--space-1);flex:1}
+.bar-fill{width:100%;border-radius:var(--radius-sm) var(--radius-sm) 0 0;min-height:4px;transition:height .3s ease}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-5);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);margin-bottom:var(--space-4)}
+.filter-bar select,.filter-bar input{background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-1) var(--space-3);font-size:var(--text-xs);color:var(--color-text)}
+.filter-bar input{width:150px}
+.filter-label{font-size:var(--text-xs);color:var(--color-text-muted);font-weight:600}
+.toast{position:fixed;bottom:var(--space-6);right:var(--space-6);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-5);box-shadow:var(--shadow-lg);font-size:var(--text-sm);z-index:999;transform:translateY(80px);opacity:0;transition:all .25s ease;display:flex;align-items:center;gap:var(--space-2)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:var(--color-success);flex-shrink:0}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:var(--space-4)}.kpi-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+
+/* Edit Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: oklch(0 0 0 / 0.5);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  width: min(600px, 92vw);
+  max-height: 88dvh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(12px);
+  transition: transform 0.2s ease;
+}
+.modal-overlay.show .modal {
+  transform: translateY(0);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+.modal-title {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.modal-close:hover {
+  background: var(--color-surface-offset);
+  color: var(--color-text);
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="logo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    PYQ Tracker
+  </div>
+  <div class="exam-badge">
+    <span class="exam-dot" style="background:var(--color-primary)"></span>GATE 2027
+    <span style="color:var(--color-border);margin:0 2px">•</span>
+    <span class="exam-dot" style="background:var(--color-orange)"></span>ESE 2027
+  </div>
+  <div class="topbar-right">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav class="sidebar">
+  <span class="sidebar-label">Navigation</span>
+  <div id="sidebar-streak" style="
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: var(--space-1) var(--space-3) var(--space-2);
+  color: var(--color-text-faint);
+">💤 No active streak</div>
+  <button class="nav-item active" onclick="showView('dashboard')" id="nav-dashboard">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Dashboard
+  </button>
+  <button class="nav-item" onclick="showView('log')" id="nav-log">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    Add Log Entry
+  </button>
+  <button class="nav-item" onclick="showView('history')" id="nav-history">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Log History
+    <span class="nav-count" id="nav-count">0</span>
+  </button>
+  <button class="nav-item" onclick="showView('analytics')" id="nav-analytics">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Analytics
+  </button>
+  <button class="nav-item" onclick="showView('report')" id="nav-report">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    e x1="16" y1="13" x2="8" y2="13"/>
+    e x1="16" y1="17" x2="8" y2="17"/>
+    <polyline points="10 9 9 9 8 9"/>
+  </svg>
+  Subject Report
+</button>
+  <div class="sidebar-divider"></div>
+  <span class="sidebar-label">Subjects</span>
+  <div id="sidebar-subjects"></div>
+</nav>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<div class="view active" id="view-dashboard">
+  <div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Overall GATE & ESE 2027 preparation progress</p>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Total PYQs</div><div class="kpi-accent" style="background:var(--color-primary)"></div></div><div class="kpi-value" id="kpi-total">0</div><div class="kpi-sub">all sessions</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">GATE PYQs</div><div class="kpi-accent" style="background:var(--color-primary)"></div></div><div class="kpi-value" id="kpi-gate">0</div><div class="kpi-sub" id="kpi-gate-sub">0 sessions</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">ESE PYQs</div><div class="kpi-accent" style="background:var(--color-orange)"></div></div><div class="kpi-value" id="kpi-ese">0</div><div class="kpi-sub" id="kpi-ese-sub">0 sessions</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Avg Time/PYQ</div><div class="kpi-accent" style="background:var(--color-gold)"></div></div><div class="kpi-value" id="kpi-avg">—</div><div class="kpi-sub">minutes</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Total Study Time</div><div class="kpi-accent" style="background:var(--color-success)"></div></div><div class="kpi-value" id="kpi-time">0m</div><div class="kpi-sub">logged</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Sessions</div><div class="kpi-accent" style="background:var(--color-blue)"></div></div><div class="kpi-value" id="kpi-sess">0</div><div class="kpi-sub">total entries</div></div>
+    <!-- Current Streak -->
+<div class="kpi-card">
+  <div style="display:flex;justify-content:space-between">
+    <div class="kpi-label">🔥 Current Streak</div>
+    <div class="kpi-accent" style="background:var(--color-warning)"></div>
+  </div>
+  <div class="kpi-value" id="kpi-streak-current">0</div>
+  <div class="kpi-sub" id="kpi-streak-sub">log today to start!</div>
+</div>
+
+<!-- Best Streak -->
+<div class="kpi-card">
+  <div style="display:flex;justify-content:space-between">
+    <div class="kpi-label">🏆 Best Streak</div>
+    <div class="kpi-accent" style="background:var(--color-gold)"></div>
+  </div>
+  <div class="kpi-value" id="kpi-streak-best">0</div>
+  <div class="kpi-sub">days — personal best</div>
+</div>
+  </div>
+
+<div class="section-card" id="weak-alert-card" style="margin-bottom:var(--space-5)">
+  <div class="section-header">
+    <div class="section-title">⚠️ Weak Subject Alerts</div>
+    <span class="nav-count" id="weak-count" style="background:var(--color-error-highlight);color:var(--color-error);padding:2px 8px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600"></span>
+  </div>
+  <div id="weak-alert-list"></div>
+</div>
+<div id="backup-reminder-card" class="section-card" style="display:none;margin-bottom:var(--space-5)">
+  <div class="section-header">
+    <div class="section-title">💾 Backup Reminder</div>
+    <span id="backup-days-badge" class="nav-count" style="background:var(--color-warning-highlight);color:var(--color-warning);padding:2px 8px;border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600"></span>
+  </div>
+  <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-bottom:var(--space-3)">Your data is only stored locally. Export a backup to keep it safe.</p>
+  <div style="display:flex;gap:var(--space-3)">
+    <button class="btn btn-primary btn-sm" onclick="exportLogsJSON();markBackupDone()">Export JSON</button>
+    <button class="btn btn-ghost btn-sm" onclick="exportLogsCSV();markBackupDone()">Export CSV</button>
+    <button class="btn btn-ghost btn-sm" onclick="dismissBackupReminder()">Remind me later</button>
+  </div>
+</div>
+<div class="section-card" id="gdrive-card" style="margin-bottom:var(--space-5)">
+  <div class="section-header">
+    <div class="section-title">☁️ Google Drive Sync</div>
+    <span id="gdrive-status" style="font-size:var(--text-xs);color:var(--color-text-faint)">Not configured</span>
+  </div>
+  <div style="margin-bottom:var(--space-3)">
+    <input type="text" id="gdrive-url" placeholder="Paste your Apps Script Web App URL here"
+      style="width:100%;background:var(--color-surface-offset);border:1px solid var(--color-border);
+             border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);
+             font-size:var(--text-xs);color:var(--color-text)"
+      oninput="saveGDriveURL()"/>
+  </div>
+  <div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+    <button class="btn btn-primary btn-sm" onclick="gdriveBackup()">☁️ Backup to Drive</button>
+    <button class="btn btn-ghost btn-sm" onclick="gdriveRestore()">⬇️ Restore from Drive</button>
+  </div>
+  <div id="gdrive-log" style="margin-top:var(--space-3);font-size:var(--text-xs);color:var(--color-text-faint)"></div>
+</div>
+<div class="section-card">
+  <div class="section-header">
+    <div class="section-title">Add New Log</div>
+    <button class="btn btn-primary" onclick="showView('log')">
+      Go to Add Log Entry
+    </button>
+  </div>
+  <p style="font-size:var(--text-sm);color:var(--color-text-muted)">
+    Use the dedicated Add Log Entry page to record your PYQs, time, difficulty,
+    subjects, and notes.
+  </p>
+</div>
+  <div class="grid-2">
+    <div class="section-card">
+      <div class="section-header"><div class="section-title">Difficulty Breakdown</div></div>
+      <div id="diff-breakdown"><div class="empty" style="padding:var(--space-8) 0"><p style="color:var(--color-text-faint);font-size:var(--text-xs)">No data yet</p></div></div>
+    </div>
+    <div class="section-card">
+      <div class="section-header"><div class="section-title">Recent Sessions</div><button class="btn btn-ghost btn-sm" onclick="showView('history')">View all</button></div>
+      <div id="recent-sessions"><div class="empty" style="padding:var(--space-8) 0"><p style="color:var(--color-text-faint);font-size:var(--text-xs)">No sessions yet</p></div></div>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">PYQs by Subject</div>
+      <div style="display:flex;gap:var(--space-2)"><span class="badge badge-gate">● GATE</span><span class="badge badge-ese">● ESE</span></div>
+    </div>
+    <div id="subject-breakdown"><div class="empty" style="padding:var(--space-8) 0"><p style="color:var(--color-text-faint);font-size:var(--text-xs)">Add logs to see breakdown</p></div></div>
+  </div>
+</div>
+
+<!-- ADD LOG -->
+<div class="view" id="view-log">
+  <div class="page-header">
+    <h1 class="page-title">Add Log Entry</h1>
+    <p class="page-subtitle">Record your daily PYQ practice session</p>
+  </div>
+  <div class="section-card">
+    <div class="form-grid">
+      <div class="field"><label>Date</label><input type="date" id="f-date"/></div>
+      <div class="field"><label>Exam Type</label>
+        <div class="exam-toggle">
+          <button class="exam-toggle-btn active" data-exam="GATE" onclick="setExam('GATE')">GATE</button>
+          <button class="exam-toggle-btn" data-exam="ESE" onclick="setExam('ESE')">ESE</button>
+      </div>
+      </div>
+      <div class="field"><label>PYQs Solved</label><input type="number" id="f-count" min="1" placeholder="e.g. 20" oninput="calcAvg();checkDiffTotal()"/></div>
+      <div class="field"><label>Time Spent (min)</label><input type="number" id="f-time" min="1" placeholder="e.g. 60" oninput="calcAvg()"/><div class="field-hint" id="avg-hint">Avg per PYQ: —</div></div>
+      <!-- Question Type -->
+<div class="field">
+  <label>Question Type</label>
+  <div class="difficulty-group">
+    <button type="button" class="diff-btn active-easy" data-qt="PYQ" onclick="setQType('PYQ')">PYQ</button>
+<button type="button" class="diff-btn" data-qt="Practice" onclick="setQType('Practice')">Practice</button>
+<button type="button" class="diff-btn" data-qt="Mixed" onclick="setQType('Mixed')">Mixed</button>
+  </div>
+</div>
+
+<!-- Difficulty Breakdown -->
+<div class="field form-full">
+  <label>Difficulty Breakdown <span style="font-size:var(--text-xs);color:var(--color-text-faint);font-weight:400;text-transform:none">(optional — leave blank to default 0)</span></label>
+  <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-2)">
+    <div style="flex:1;min-width:80px;display:flex;flex-direction:column;gap:var(--space-1)">
+      <span style="font-size:var(--text-xs);font-weight:600;color:var(--color-success)">EASY</span>
+      <input type="number" id="f-easy" min="0" placeholder="0" style="background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)" oninput="checkDiffTotal()"/>
+    </div>
+    <div style="flex:1;min-width:80px;display:flex;flex-direction:column;gap:var(--space-1)">
+      <span style="font-size:var(--text-xs);font-weight:600;color:var(--color-warning)">MEDIUM</span>
+      <input type="number" id="f-medium" min="0" placeholder="0" style="background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)" oninput="checkDiffTotal()"/>
+    </div>
+    <div style="flex:1;min-width:80px;display:flex;flex-direction:column;gap:var(--space-1)">
+      <span style="font-size:var(--text-xs);font-weight:600;color:var(--color-error)">HARD</span>
+      <input type="number" id="f-hard" min="0" placeholder="0" style="background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)" oninput="checkDiffTotal()"/>
+    </div>
+  </div>
+  <div class="field-hint" id="diff-hint" style="margin-top:var(--space-2)">Easy + Medium + Hard breakdown of your session</div>
+</div>
+      <div class="field"><label>Year / Range</label><input type="text" id="f-year" placeholder="e.g. 2019–2023"/></div>
+      <div class="field form-full"><label>Subjects Covered <span style="font-size:var(--text-xs);color:var(--color-text-faint);font-weight:400;text-transform:none">(select one subject per session)</span></label><div class="subject-grid" id="subj-sel"></div></div>
+      <div class="field form-full"><label>Notes</label><textarea id="f-notes" placeholder="Topics covered, mistakes, concepts to revise..."></textarea></div>
+    </div>
+    <div style="display:flex;gap:var(--space-3);margin-top:var(--space-5)">
+      <button class="btn btn-primary" onclick="saveLog()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Entry
+      </button>
+      <button class="btn btn-ghost" onclick="resetForm()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="view" id="view-history">
+  <div class="page-header">
+    <h1 class="page-title">Log History</h1>
+    <p class="page-subtitle">All recorded practice sessions</p>
+  </div>
+  <div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <select id="h-exam" onchange="renderHistory()">
+    <option value="ALL">All Exams</option>
+    <option value="GATE">GATE</option>
+    <option value="ESE">ESE</option>
+  </select>
+  <select id="h-qtype" onchange="renderHistory()">
+    <option value="ALL">All Types</option>
+    <option value="PYQ">PYQ</option>
+    <option value="Practice">Practice</option>
+    <option value="Mixed">Mixed</option>
+  </select>
+  <select id="h-subj" onchange="renderHistory()">
+    <option value="ALL">All Subjects</option>
+  </select>
+  <select id="h-sort" onchange="renderHistory()">
+    <option value="date-desc">Newest First</option>
+    <option value="date-asc">Oldest First</option>
+    <option value="count-desc">Most PYQs</option>
+    <option value="count-asc">Least PYQs</option>
+    <option value="time-desc">Longest Session</option>
+    <option value="time-asc">Shortest Session</option>
+  </select>
+  <input type="date" id="h-from" onchange="renderHistory()" title="From date"/>
+  <input type="date" id="h-to" onchange="renderHistory()" title="To date"/>
+  <input type="text" id="h-search" placeholder="Search notes…" oninput="renderHistory()"/>
+  <button class="btn btn-ghost btn-sm" onclick="clearHist()">Clear</button>
+  <button class="btn btn-ghost btn-sm" onclick="exportLogsJSON()">Export JSON</button>
+  <button class="btn btn-ghost btn-sm" onclick="exportLogsCSV()">Export CSV</button>
+  <label class="btn btn-ghost btn-sm" style="cursor:pointer">
+    Import JSON
+    <input type="file" id="import-json" accept="application/json,.json" style="display:none" onchange="importLogs(event)"/>
+  </label>
+</div>
+  <div class="section-card" style="padding:0;overflow:hidden">
+  <div id="hist-body"></div>
+</div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="view" id="view-analytics">
+  <div class="page-header">
+    <h1 class="page-title">Analytics</h1>
+    <p class="page-subtitle">Deep dive into your preparation patterns</p>
+  </div>
+  
+  <!-- Section 1: Quick Stats -->
+<div class="kpi-grid" style="margin-bottom:var(--space-5)">
+  <div class="kpi-card">
+    <div style="display:flex;justify-content:space-between">
+      <div class="kpi-label">Avg PYQs/Session</div>
+      <div class="kpi-accent" style="background:var(--color-primary)"></div>
+    </div>
+    <div class="kpi-value" id="an-avg-pyq">—</div>
+    <div class="kpi-sub">per sitting</div>
+  </div>
+  <div class="kpi-card">
+    <div style="display:flex;justify-content:space-between">
+      <div class="kpi-label">Avg Session Duration</div>
+      <div class="kpi-accent" style="background:var(--color-blue)"></div>
+    </div>
+    <div class="kpi-value" id="an-avg-dur">—</div>
+    <div class="kpi-sub">minutes</div>
+  </div>
+  <div class="kpi-card">
+    <div style="display:flex;justify-content:space-between">
+      <div class="kpi-label">Best Session</div>
+      <div class="kpi-accent" style="background:var(--color-gold)"></div>
+    </div>
+    <div class="kpi-value" id="an-best-sess">—</div>
+    <div class="kpi-sub" id="an-best-sess-date">PYQs in one session</div>
+  </div>
+  <div class="kpi-card">
+    <div style="display:flex;justify-content:space-between">
+      <div class="kpi-label">Study Consistency</div>
+      <div class="kpi-accent" style="background:var(--color-success)"></div>
+    </div>
+    <div class="kpi-value" id="an-consistency">—</div>
+    <div class="kpi-sub">days studied in last 30</div>
+  </div>
+</div>
+
+<!-- Section 2: GATE vs ESE Comparison -->
+<div class="grid-2" style="margin-bottom:var(--space-5)">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">GATE vs ESE — Time Split</div>
+    </div>
+    <div id="an-time-split"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">GATE vs ESE — Difficulty</div>
+    </div>
+    <div id="an-diff-compare"></div>
+  </div>
+</div>
+
+<!-- Section 3: Subject Deep Dive -->
+<div class="grid-2" style="margin-bottom:var(--space-5)">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Subject — Avg Time/PYQ</div>
+    </div>
+    <div id="an-subj-time"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Subject — Difficulty Split</div>
+    </div>
+    <div id="an-subj-diff"></div>
+  </div>
+</div>
+
+<!-- Section 4: Time Trends -->
+<div class="grid-2" style="margin-bottom:var(--space-5)">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Weekly Trend</div>
+      <div style="display:flex;gap:var(--space-2)">
+        <span class="badge" style="background:var(--color-primary-highlight);color:var(--color-primary)">This Week</span>
+        <span class="badge" style="background:var(--color-surface-dynamic);color:var(--color-text-muted)">Last Week</span>
+      </div>
+    </div>
+    <div id="an-weekly"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Monthly Progress</div>
+    </div>
+    <div id="an-monthly"></div>
+  </div>
+</div>
+
+<!-- Section 5: Day of Week -->
+<div class="section-card" style="margin-bottom:var(--space-5)">
+  <div class="section-header">
+    <div class="section-title">Most Productive Day of Week</div>
+  </div>
+  <div id="an-dow"></div>
+</div>
+
+  <div class="grid-2">
+    <div class="section-card"><div class="section-header"><div class="section-title">GATE — by Subject</div></div><div id="an-gate"></div></div>
+    <div class="section-card"><div class="section-header"><div class="section-title">ESE — by Subject</div></div><div id="an-ese"></div></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header"><div class="section-title">Daily PYQs — Last 14 Days</div></div>
+    <div class="bar-chart" id="barchart"></div>
+    <div id="bar-labs" style="display:flex;gap:4px;margin-top:38px"></div>
+  </div>
+  <div class="section-card">
+    <div class="section-header"><div class="section-title">Session-wise Avg Time/PYQ</div></div>
+    <div id="an-time"></div>
+  </div>
+</div>
+
+<!-- SUBJECT REPORT -->
+<div class="view" id="view-report">
+  <div class="page-header">
+    <h1 class="page-title">Subject Progress Report</h1>
+    <p class="page-subtitle">Detailed breakdown of your preparation per subject</p>
+  </div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar" style="margin-bottom:var(--space-5)">
+    <span class="filter-label">Show:</span>
+    <select id="rpt-exam" onchange="renderReport()">
+      <option value="ALL">All Subjects</option>
+      <option value="GATE">GATE Only</option>
+      <option value="ESE">ESE Only</option>
+    </select>
+    <span class="filter-label" style="margin-left:var(--space-2)">Sort:</span>
+    <select id="rpt-sort" onchange="renderReport()">
+      <option value="count-desc">Most PYQs</option>
+      <option value="count-asc">Least PYQs</option>
+      <option value="recent">Most Recent</option>
+      <option value="oldest">Oldest</option>
+      <option value="alpha">Alphabetical</option>
+    </select>
+  </div>
+
+  <!-- Summary KPIs -->
+  <div class="kpi-grid" style="margin-bottom:var(--space-5)">
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between">
+        <div class="kpi-label">Subjects Attempted</div>
+        <div class="kpi-accent" style="background:var(--color-primary)"></div>
+      </div>
+      <div class="kpi-value" id="rpt-attempted">0</div>
+      <div class="kpi-sub">of <span id="rpt-total-subjects">0</span> total</div>
+    </div>
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between">
+        <div class="kpi-label">Active Subjects</div>
+        <div class="kpi-accent" style="background:var(--color-success)"></div>
+      </div>
+      <div class="kpi-value" id="rpt-active">0</div>
+      <div class="kpi-sub">studied in last 14 days</div>
+    </div>
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between">
+        <div class="kpi-label">Neglected</div>
+        <div class="kpi-accent" style="background:var(--color-error)"></div>
+      </div>
+      <div class="kpi-value" id="rpt-neglected">0</div>
+      <div class="kpi-sub">30+ days or never</div>
+    </div>
+    <div class="kpi-card">
+      <div style="display:flex;justify-content:space-between">
+        <div class="kpi-label">Best Subject</div>
+        <div class="kpi-accent" style="background:var(--color-gold)"></div>
+      </div>
+      <div class="kpi-value" id="rpt-best" style="font-size:var(--text-sm)">—</div>
+      <div class="kpi-sub">most PYQs solved</div>
+    </div>
+  </div>
+
+  <!-- Subject cards grid -->
+  <div id="rpt-cards"></div>
+</div>
+
+</main>
+<!-- Edit Log Modal -->
+<div class="modal-overlay" id="edit-modal" onclick="closeEditModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">✏️ Edit Log Entry</div>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="e-date"/>
+      </div>
+      <div class="field">
+        <label>Exam Type</label>
+        <div class="exam-toggle" id="e-exam-toggle">
+          <button class="exam-toggle-btn active" data-exam="GATE" onclick="setEditExam('GATE')">GATE</button>
+          <button class="exam-toggle-btn" data-exam="ESE" onclick="setEditExam('ESE')">ESE</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Questions Solved</label>
+        <input type="number" id="e-count" min="1" placeholder="e.g. 20" oninput="calcEditAvg()"/>
+      </div>
+      <div class="field">
+        <label>Time Spent (min)</label>
+        <input type="number" id="e-time" min="1" placeholder="e.g. 60" oninput="calcEditAvg()"/>
+        <div class="field-hint" id="e-avg-hint">Avg per Q: —</div>
+      </div>
+      <div class="field">
+        <label>Question Type</label>
+        <div class="difficulty-group">
+          <button type="button" class="diff-btn" data-eqt="PYQ" onclick="setEditQType('PYQ')">PYQ</button>
+          <button type="button" class="diff-btn" data-eqt="Practice" onclick="setEditQType('Practice')">Practice</button>
+          <button type="button" class="diff-btn" data-eqt="Mixed" onclick="setEditQType('Mixed')">Mixed</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Year / Range</label>
+        <input type="text" id="e-year" placeholder="e.g. 2019–2023"/>
+      </div>
+      <div class="field form-full">
+        <label>Difficulty Breakdown <span style="font-size:var(--text-xs);color:var(--color-text-faint);font-weight:400;text-transform:none">(optional — leave blank to default 0)</span></label>
+        <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-2)">
+          <div style="flex:1;min-width:80px;display:flex;flex-direction:column;gap:var(--space-1)">
+            <span style="font-size:var(--text-xs);font-weight:600;color:var(--color-success)">EASY</span>
+            <input type="number" id="e-easy" min="0" placeholder="0" style="background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)"/>
+          </div>
+          <div style="flex:1;min-width:80px;display:flex;flex-direction:column;gap:var(--space-1)">
+            <span style="font-size:var(--text-xs);font-weight:600;color:var(--color-warning)">MEDIUM</span>
+            <input type="number" id="e-medium" min="0" placeholder="0" style="background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)"/>
+          </div>
+          <div style="flex:1;min-width:80px;display:flex;flex-direction:column;gap:var(--space-1)">
+            <span style="font-size:var(--text-xs);font-weight:600;color:var(--color-error)">HARD</span>
+            <input type="number" id="e-hard" min="0" placeholder="0" style="background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-2) var(--space-3);font-size:var(--text-sm);color:var(--color-text)"/>
+          </div>
+        </div>
+      </div>
+      <div class="field form-full">
+        <label>Subjects Covered</label>
+        <div class="subject-grid" id="e-subj-sel"></div>
+      </div>
+      <div class="field form-full">
+        <label>Notes</label>
+        <textarea id="e-notes" placeholder="Topics covered, mistakes, concepts to revise..."></textarea>
+      </div>
+    </div>
+    <div style="display:flex;gap:var(--space-3);margin-top:var(--space-5)">
+      <button class="btn btn-primary" onclick="saveEdit()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        Save Changes
+      </button>
+      <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast"><div class="toast-dot"></div><span id="toast-msg">Saved!</span></div>
+
+<script>
+const SUBJECTS = [
+  // BOTH
+  {id:'NW', name:'Networks',                  exams:['GATE','ESE'], color:'var(--color-primary)',      bg:'var(--color-primary-highlight)'},
+  {id:'ED', name:'Electronic Devices',         exams:['GATE','ESE'], color:'var(--color-orange)',       bg:'var(--color-orange-highlight)'},
+  {id:'AC', name:'Analog Circuits',            exams:['GATE','ESE'], color:'var(--color-gold)',         bg:'var(--color-gold-highlight)'},
+  {id:'DC', name:'Digital Circuits',           exams:['GATE','ESE'], color:'var(--color-success)',      bg:'var(--color-success-highlight)'},
+  {id:'SS', name:'Signals & Systems',          exams:['GATE','ESE'], color:'var(--color-blue)',         bg:'var(--color-blue-highlight)'},
+  {id:'CT', name:'Control Systems',            exams:['GATE','ESE'], color:'var(--color-purple)',       bg:'var(--color-purple-highlight)'},
+  {id:'CS', name:'Comm. Systems',              exams:['GATE','ESE'], color:'var(--color-error)',        bg:'var(--color-error-highlight)'},
+  {id:'EM', name:'Electromagnetics',           exams:['GATE','ESE'], color:'var(--color-warning)',      bg:'var(--color-warning-highlight)'},
+  {id:'MA', name:'Engineering Maths',          exams:['GATE','ESE'], color:'var(--color-primary)',      bg:'var(--color-primary-highlight)'},
+  // GATE only
+  {id:'GA', name:'General Aptitude',           exams:['GATE'],       color:'var(--color-text-muted)',   bg:'var(--color-surface-dynamic)'},
+  // ESE only
+  {id:'BEE',name:'Basic Electrical Engg',      exams:['ESE'],        color:'var(--color-orange)',       bg:'var(--color-orange-highlight)'},
+  {id:'MS', name:'Materials Science',          exams:['ESE'],        color:'var(--color-gold)',         bg:'var(--color-gold-highlight)'},
+  {id:'MP', name:'Microprocessors & MC',       exams:['ESE'],        color:'var(--color-success)',      bg:'var(--color-success-highlight)'},
+  {id:'VL', name:'VLSI Design',                exams:['ESE'],        color:'var(--color-blue)',         bg:'var(--color-blue-highlight)'},
+  {id:'OC', name:'Optical Communication',      exams:['ESE'],        color:'var(--color-purple)',       bg:'var(--color-purple-highlight)'},
+  {id:'SC', name:'Satellite Communication',    exams:['ESE'],        color:'var(--color-error)',        bg:'var(--color-error-highlight)'},
+  {id:'IS', name:'Instrumentation & Meas.',    exams:['ESE'],        color:'var(--color-warning)',      bg:'var(--color-warning-highlight)'},
+  {id:'DSP',name:'Digital Signal Processing',  exams:['ESE'],        color:'var(--color-primary)',      bg:'var(--color-primary-highlight)'},
+  {id:'PM', name:'Project Management',         exams:['ESE'],        color:'var(--color-orange)',       bg:'var(--color-orange-highlight)'},
+  {id:'ENV',name:'Environmental Science',      exams:['ESE'],        color:'var(--color-success)',      bg:'var(--color-success-highlight)'},
+  {id:'GS', name:'GS & Engg. Aptitude', exams:['ESE'], color:'var(--color-gold)', bg:'var(--color-gold-highlight)'},
+];
+
+// toISO: converts ANY date format → YYYY-MM-DD (used for storage)
+function toISO(dateStr) {
+  if (!dateStr) return '';
+  const s = String(dateStr).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;                      // already ISO
+  if (/^\d{2}-\d{2}-\d{4}$/.test(s)) {                               // DD-MM-YYYY
+    const [d, m, y] = s.split('-');
+    return `${y}-${m}-${d}`;
+  }
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) {                         // M/D/YYYY or D/M/YYYY from Google Sheets
+    const [p0, p1, y] = s.split('/');
+    const n0 = parseInt(p0, 10), n1 = parseInt(p1, 10);
+    if (n0 > 12) return `${y}-${String(n1).padStart(2,'0')}-${String(n0).padStart(2,'0')}`;
+    return `${y}-${String(n0).padStart(2,'0')}-${String(n1).padStart(2,'0')}`;
+  }
+  if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);          // ISO with time (Apps Script)
+  const parsed = new Date(s);
+  if (!isNaN(parsed) && parsed.getFullYear() > 2000) {
+    return parsed.getFullYear() + '-' +
+      String(parsed.getMonth()+1).padStart(2,'0') + '-' +
+      String(parsed.getDate()).padStart(2,'0');
+  }
+  return '';
+}
+
+// toDisplay: YYYY-MM-DD → DD-MM-YYYY (for showing in UI only, never stored)
+function toDisplay(dateStr) {
+  if (!dateStr) return '';
+  const iso = toISO(String(dateStr).trim());
+  if (!iso) return String(dateStr);
+  const [y, m, d] = iso.split('-');
+  return `${d}-${m}-${y}`;
+}
+
+// toInput: any format → YYYY-MM-DD (for <input type="date"> value)
+function toInput(dateStr) {
+  if (!dateStr) return '';
+  return toISO(String(dateStr).trim()) || '';
+}
+
+// Today as YYYY-MM-DD (local time — correct for IST)
+function localToday() {
+  const now = new Date();
+  return now.getFullYear() + '-' +
+    String(now.getMonth()+1).padStart(2,'0') + '-' +
+    String(now.getDate()).padStart(2,'0');
+}
+
+// Yesterday as YYYY-MM-DD
+function localYesterday() {
+  const now = new Date();
+  now.setDate(now.getDate() - 1);
+  return now.getFullYear() + '-' +
+    String(now.getMonth()+1).padStart(2,'0') + '-' +
+    String(now.getDate()).padStart(2,'0');
+}
+
+// Difference in days between two YYYY-MM-DD strings (a − b)
+function dateDiffDays(a, b) {
+  const [y1,m1,d1] = a.split('-').map(Number);
+  const [y2,m2,d2] = b.split('-').map(Number);
+  return Math.round((new Date(y1,m1-1,d1) - new Date(y2,m2-1,d2)) / 86400000);
+}
+
+// Sort comparator — ISO strings compare correctly as plain strings
+function dateDesc(a, b) {
+  return b > a ? 1 : b < a ? -1 : 0;
+}
+
+let logs=[];try{logs=JSON.parse(localStorage.getItem('pyq-logs')||'[]')}catch(e){}
+let selExam='GATE',selDiff='',selSubjs=[],selQType='PYQ',examFilter='ALL';
+let toastT;
+
+// Init
+window.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('f-date').value = toInput(localToday())
+  const f2d = document.getElementById('f2-date')
+  if(f2d) f2d.value = new Date().toISOString().slice(0,10)
+  buildSubjSel('subj-sel');if(document.getElementById('subj-sel2')) buildSubjSel('subj-sel2');buildSidebarSubjs();updateAll();updateGDriveStatus();
+  const thBtn=document.getElementById('theme-toggle');
+  let theme=document.documentElement.getAttribute('data-theme')||'dark';
+  thBtn.addEventListener('click',()=>{
+    theme=theme==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',theme);
+    thBtn.innerHTML=theme==='dark'
+      ?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+      :'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  });
+});
+
+function showView(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-item[id^="nav-"]').forEach(e=>e.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  const n=document.getElementById('nav-'+v);if(n)n.classList.add('active');
+  if(v==='history')renderHistory();
+  if(v==='analytics')renderAnalytics();
+  if(v==='dashboard')updateAll();
+  if(v==='report') renderReport();
+}
+
+function buildSubjSel(containerId){
+  const cid = containerId || 'subj-sel';
+  const isForm2 = cid === 'subj-sel2';
+
+  // Determine which exam is currently selected for this form
+  const examForFilter = isForm2 ? selExam2 : selExam;
+
+  // Filter subjects based on selected exam
+  const filtered = SUBJECTS.filter(s =>
+    examForFilter === 'BOTH'
+      ? true
+      : s.exams.includes(examForFilter)
+  );
+
+  document.getElementById(cid).innerHTML = filtered.map(s => `
+    <button type="button"
+      class="subject-check"
+      id="sck-${s.id}${isForm2 ? '-2' : ''}"
+      style="background:var(--color-surface-offset);color:var(--color-text-muted);border-color:var(--color-border)"
+      onclick="toggleSubj('${s.id}', this)">
+      ${s.name}
+    </button>
+  `).join('');
+}
+
+function toggleSubj(id, el){
+  const s = SUBJECTS.find(x=>x.id===id);
+  const isForm2 = el && el.id && el.id.endsWith('-2');
+
+  if(isForm2){
+    const i = selSubjs2.indexOf(id);
+    if(i > -1){
+      selSubjs2.splice(i,1);
+      el.style.background='var(--color-surface-offset)';
+      el.style.color='var(--color-text-muted)';
+      el.style.borderColor='var(--color-border)';
+    } else {
+      if(selSubjs2.length >= 1){
+        const prevId = selSubjs2[0];
+        selSubjs2.splice(0,1);
+        const prevEl = document.getElementById('sck-'+prevId+'-2');
+        if(prevEl){
+          prevEl.style.background='var(--color-surface-offset)';
+          prevEl.style.color='var(--color-text-muted)';
+          prevEl.style.borderColor='var(--color-border)';
+        }
+      }
+      selSubjs2.push(id);
+      el.style.background=s.bg;
+      el.style.color=s.color;
+      el.style.borderColor=s.color;
+    }
+  } else {
+    const i = selSubjs.indexOf(id);
+    if(i > -1){
+      selSubjs.splice(i,1);
+      el.style.background='var(--color-surface-offset)';
+      el.style.color='var(--color-text-muted)';
+      el.style.borderColor='var(--color-border)';
+    } else {
+      if(selSubjs.length >= 1){
+        const prevId = selSubjs[0];
+        selSubjs.splice(0,1);
+        const prevEl = document.getElementById('sck-'+prevId);
+        if(prevEl){
+          prevEl.style.background='var(--color-surface-offset)';
+          prevEl.style.color='var(--color-text-muted)';
+          prevEl.style.borderColor='var(--color-border)';
+        }
+      }
+      selSubjs.push(id);
+      el.style.background=s.bg;
+      el.style.color=s.color;
+      el.style.borderColor=s.color;
+    }
+  }
+}
+
+function buildSidebarSubjs(){
+  document.getElementById('sidebar-subjects').innerHTML = SUBJECTS.map(s => `
+    <button class="subject-pill" onclick="filterBySubj('${s.id}')">
+      <span style="width:7px;height:7px;border-radius:50%;background:${s.color};flex-shrink:0"></span>
+      ${s.name}
+      <span style="font-size:9px;color:var(--color-text-faint);margin-left:2px">
+        ${s.exams.length === 2 ? 'G+E' : s.exams[0]}
+      </span>
+      <span class="nav-count" id="spc-${s.id}" style="margin-left:auto">0</span>
+    </button>
+  `).join('');
+}
+
+function setExam(t){
+  selExam = t;
+  document.querySelectorAll('.exam-toggle-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.exam-toggle-btn[data-exam="${t}"]`).classList.add('active');
+  // Clear selected subjects and rebuild list for new exam
+  selSubjs = [];
+  buildSubjSel('subj-sel');
+}
+function setDiff(d){selDiff=d;document.querySelectorAll('.diff-btn').forEach(b=>{b.className='diff-btn';if(b.dataset.d===d)b.classList.add('active-'+d.toLowerCase());});}
+function setQType(t){
+  selQType=t;
+  document.querySelectorAll('[data-qt]').forEach(b=>{
+    b.className='diff-btn';
+  });
+  const active=document.querySelector('[data-qt="'+t+'"]');
+  if(active) active.classList.add('active-easy');
+}
+function checkDiffTotal(){
+  const total=parseInt(document.getElementById('f-count').value)||0;
+  const easy=parseInt(document.getElementById('f-easy').value)||0;
+  const med=parseInt(document.getElementById('f-medium').value)||0;
+  const hard=parseInt(document.getElementById('f-hard').value)||0;
+  const sum=easy+med+hard;
+  const hint=document.getElementById('diff-hint');
+  if(!hint) return;
+  if(sum===0){
+    hint.textContent='Easy + Medium + Hard breakdown of your session';
+    hint.style.color='';
+    return;
+  }
+  if(sum>total){
+    hint.textContent='⚠️ Breakdown ('+sum+') exceeds total questions ('+total+')';
+    hint.style.color='var(--color-error)';
+  } else if(sum<total){
+    hint.textContent='Remaining '+(total-sum)+' questions will be tagged as Mixed';
+    hint.style.color='var(--color-warning)';
+  } else {
+    hint.textContent='✓ Breakdown matches total questions';
+    hint.style.color='var(--color-success)';
+  }
+}
+function calcAvg(){const c=+document.getElementById('f-count').value,t=+document.getElementById('f-time').value;const h=document.getElementById('avg-hint');if(c>0&&t>0){h.textContent='Avg per PYQ: '+(t/c).toFixed(2)+' min';h.style.color='var(--color-primary)';}else{h.textContent='Avg per PYQ: —';h.style.color='';}}
+
+function saveLog(){
+  const rawDate = document.getElementById('f-date').value;
+  const date = rawDate;
+  const count=parseInt(document.getElementById('f-count').value);
+  const time=parseInt(document.getElementById('f-time').value);
+  const notes=document.getElementById('f-notes').value.trim();
+  const year=document.getElementById('f-year').value.trim();
+  if(!date){alert('Select a date.');return;}
+  if(!count||count<1){alert('Enter PYQs solved.');return;}
+  if(!time||time<1){alert('Enter time spent.');return;}
+  if(!selSubjs.length){alert('Select at least one subject.');return;}
+  const easy  = parseInt(document.getElementById('f-easy').value)  || 0;
+const medium= parseInt(document.getElementById('f-medium').value)|| 0;
+const hard  = parseInt(document.getElementById('f-hard').value)  || 0;
+const sum   = easy+medium+hard;
+
+// Auto difficulty label
+let diffLabel = 'Mixed';
+if(sum===0){
+  diffLabel='Mixed';
+} else if(easy===sum){
+  diffLabel='Easy';
+} else if(medium===sum){
+  diffLabel='Medium';
+} else if(hard===sum){
+  diffLabel='Hard';
+} else {
+  diffLabel='Mixed';
+}
+
+const entry = {
+  id: Date.now(),
+  date,
+  exam: selExam,
+  qType: selQType,
+  count,
+  time,
+  avgTime: parseFloat((time/count).toFixed(2)),
+  difficulty: diffLabel,
+  easy,
+  medium,
+  hard,
+  subjects: [...selSubjs],
+  notes,
+  year
+};
+  logs.unshift(entry);
+  try{localStorage.setItem('pyq-logs',JSON.stringify(logs));}catch(e){}
+  showToast('✓ Entry saved — '+count+' PYQs logged!');
+  resetForm();updateAll();
+}
+
+function resetForm(){
+  document.getElementById('f-easy').value='';
+document.getElementById('f-medium').value='';
+document.getElementById('f-hard').value='';
+document.getElementById('diff-hint').textContent='Easy + Medium + Hard breakdown of your session';
+document.getElementById('diff-hint').style.color='';
+selQType='PYQ';
+document.querySelectorAll('[data-qt]').forEach(b=>b.className='diff-btn');
+const defQt=document.querySelector('[data-qt="PYQ"]');
+if(defQt) defQt.classList.add('active-easy');
+  
+  document.getElementById('f-date').value = toInput(localToday());
+  document.getElementById('f-count').value = '';
+  document.getElementById('f-time').value = '';
+  document.getElementById('f-notes').value = '';
+  document.getElementById('f-year').value = '';
+  document.getElementById('avg-hint').textContent = 'Avg per PYQ';
+  document.getElementById('avg-hint').style.color = '';
+
+  // Dead code guard — f2 form no longer exists but kept safe
+  if(document.getElementById('f2-date')){
+    document.getElementById('f2-date').value = toInput(localToday());
+    document.getElementById('f2-count').value = '';
+    document.getElementById('f2-time').value = '';
+    document.getElementById('f2-notes').value = '';
+    document.getElementById('f2-year').value = '';
+    document.getElementById('avg-hint2').textContent = 'Avg per PYQ';
+    document.getElementById('avg-hint2').style.color = '';
+  }
+  selDiff='';selExam='GATE';selSubjs=[];
+  document.querySelectorAll('.diff-btn').forEach(b=>b.className='diff-btn');
+  document.querySelectorAll('.exam-toggle-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.exam-toggle-btn[data-exam="GATE"]').classList.add('active');
+  SUBJECTS.forEach(s=>{['sck-'+s.id,'sck-'+s.id+'-2'].forEach(eid=>{const el=document.getElementById(eid);if(el){el.style.background='var(--color-surface-offset)';el.style.color='var(--color-text-muted)';el.style.borderColor='var(--color-border)';}});});
+}
+
+function deleteLog(id){if(!confirm('Delete this entry?'))return;logs=logs.filter(l=>l.id!==id);try{localStorage.setItem('pyq-logs',JSON.stringify(logs));}catch(e){}renderHistory();updateAll();}
+
+function setExamFilter(e){examFilter=e;showView('history');document.getElementById('h-exam').value=e;renderHistory();}
+function filterBySubj(id){document.getElementById('h-subj').value=id;showView('history');renderHistory();}
+function clearHist(){
+  document.getElementById('h-exam').value='ALL';
+  document.getElementById('h-qtype').value='ALL';
+  document.getElementById('h-subj').value='ALL';
+  document.getElementById('h-sort').value='date-desc';
+  document.getElementById('h-from').value='';
+  document.getElementById('h-to').value='';
+  document.getElementById('h-search').value='';
+  renderHistory();
+}
+
+function updateAll(){
+  // KPIs
+  const total=logs.reduce((a,l)=>a+l.count,0);
+  const gate=logs.filter(l=>l.exam==='GATE').reduce((a,l)=>a+l.count,0);
+  const ese=logs.filter(l=>l.exam==='ESE').reduce((a,l)=>a+l.count,0);
+  const gSess=logs.filter(l=>l.exam==='GATE').length;
+  const eSess=logs.filter(l=>l.exam==='ESE').length;
+  const totTime=logs.reduce((a,l)=>a+l.time,0);
+  const avg=total>0?(totTime/total).toFixed(2):'—';
+  const tDisp=totTime>=60?(totTime/60).toFixed(1)+'h':totTime+'m';
+  document.getElementById('kpi-total').textContent=total;
+  document.getElementById('kpi-gate').textContent=gate;document.getElementById('kpi-gate-sub').textContent=gSess+' session'+(gSess!==1?'s':'');
+  document.getElementById('kpi-ese').textContent=ese;document.getElementById('kpi-ese-sub').textContent=eSess+' session'+(eSess!==1?'s':'');
+  document.getElementById('kpi-avg').textContent=avg;
+  document.getElementById('kpi-time').textContent=tDisp;
+  document.getElementById('kpi-sess').textContent=logs.length;
+  document.getElementById('nav-count').textContent=logs.length;
+  // Difficulty
+  const dEl=document.getElementById('diff-breakdown');
+  if(!logs.length){dEl.innerHTML='<div class="empty" style="padding:var(--space-8) 0"><p style="color:var(--color-text-faint);font-size:var(--text-xs)">No data yet</p></div>';}
+  else{
+    const d={Easy:0,Medium:0,Hard:0};
+     logs.forEach(l=>{
+      d.Easy += (l.easy||0);
+      d.Medium += (l.medium||0);
+      d.Hard += (l.hard||0);
+     });
+    const tot=Object.values(d).reduce((a,b)=>a+b,0)||1;
+    const col={Easy:'var(--color-success)',Medium:'var(--color-warning)',Hard:'var(--color-error)'};
+    dEl.innerHTML=Object.entries(d).map(([k,v])=>`<div style="margin-bottom:var(--space-3)"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:var(--text-xs);font-weight:600;color:${col[k]}">${k}</span><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted)">${v} (${Math.round(v/tot*100)}%)</span></div><div class="progress-bar"><div class="progress-fill" style="width:${v/tot*100}%;background:${col[k]}"></div></div></div>`).join('');
+  }
+  // Recent
+  const rEl=document.getElementById('recent-sessions');
+  if(!logs.length){rEl.innerHTML='<div class="empty" style="padding:var(--space-8) 0"><p style="color:var(--color-text-faint);font-size:var(--text-xs)">No sessions yet</p></div>';}
+  else{rEl.innerHTML=logs.slice(0,5).map(l=>{
+    const sn=l.subjects.map(id=>SUBJECTS.find(s=>s.id===id)?.name||id).join(', ');
+    const ec=l.exam==='ESE'?'badge-ese':'badge-gate';
+    return`<div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-divider)"><span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-faint);min-width:80px">${l.date}</span><span class="badge ${ec}">${l.exam}</span><span style="font-size:var(--text-xs);color:var(--color-text-muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sn}</span><span style="font-family:var(--font-mono);font-size:var(--text-sm);font-weight:700">${l.count}q</span></div>`;
+  }).join('');}
+  // Subject breakdown
+  const sEl=document.getElementById('subject-breakdown');
+  if(!logs.length){sEl.innerHTML='<div class="empty" style="padding:var(--space-8) 0"><p style="color:var(--color-text-faint);font-size:var(--text-xs)">Add logs to see breakdown</p></div>';}
+  else{
+    const rows=SUBJECTS.map(s=>{
+      const g=logs.filter(l=>l.subjects.includes(s.id)&&(l.exam==='GATE')).reduce((a,l)=>a+l.count,0);
+      const e=logs.filter(l=>l.subjects.includes(s.id)&&(l.exam==='ESE')).reduce((a,l)=>a+l.count,0);
+      return{s,g,e,t:g+e};
+    }).sort((a,b)=>b.t-a.t);
+    const mx=Math.max(...rows.map(r=>r.t),1);
+    sEl.innerHTML=rows.map(r=>`
+      <div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-divider)">
+        <div style="width:9px;height:9px;border-radius:50%;background:${r.s.color};flex-shrink:0"></div>
+        <div style="font-size:var(--text-sm);min-width:155px">${r.s.name}</div>
+        <div style="flex:1;height:6px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;position:relative">
+          <div style="position:absolute;left:0;top:0;height:100%;width:${r.g/mx*100}%;background:var(--color-primary);border-radius:var(--radius-full)"></div>
+          <div style="position:absolute;left:${r.g/mx*100}%;top:0;height:100%;width:${r.e/mx*100}%;background:var(--color-orange);border-radius:0 var(--radius-full) var(--radius-full) 0"></div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:var(--text-xs);display:flex;gap:var(--space-3);min-width:90px">
+          <span style="color:var(--color-primary)">${r.g}G</span><span style="color:var(--color-orange)">${r.e}E</span><span style="font-weight:700;color:var(--color-text)">${r.t}</span>
+        </div>
+      </div>`).join('');
+  }
+  // Sidebar subject counts
+  SUBJECTS.forEach(s=>{
+    const c=logs.reduce((a,l)=>a+(l.subjects.includes(s.id)?l.count:0),0);
+    const el=document.getElementById('spc-'+s.id);if(el)el.textContent=c;
+  });
+  updateStreakUI();
+  updateWeakAlerts();
+  checkBackupReminder();
+}
+
+function renderHistory(){
+  const sf=document.getElementById('h-subj');const cur=sf.value;
+  sf.innerHTML='<option value="ALL">All Subjects</option>'+SUBJECTS.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+  sf.value=cur;
+
+  const exam=document.getElementById('h-exam').value;
+  const qtype=document.getElementById('h-qtype').value;
+  const subj=document.getElementById('h-subj').value;
+  const sort=document.getElementById('h-sort').value;
+  const fromVal=document.getElementById('h-from').value;
+  const toVal=document.getElementById('h-to').value;
+  const q=document.getElementById('h-search').value.toLowerCase();
+
+  let f=logs;
+  if(exam!=='ALL') f=f.filter(l=>l.exam===exam);
+  if(qtype!=='ALL') f=f.filter(l=>(l.qType||'PYQ')===qtype);
+  if(subj!=='ALL') f=f.filter(l=>l.subjects.includes(subj));
+  if(fromVal) f=f.filter(l=>l.date>=fromVal);
+  if(toVal) f=f.filter(l=>l.date<=toVal);
+  if(q) f=f.filter(l=>
+    (l.notes||'').toLowerCase().includes(q)||
+    l.subjects.some(id=>{const s=SUBJECTS.find(x=>x.id===id);return s&&s.name.toLowerCase().includes(q);})
+  );
+
+  if(sort==='date-desc') f=f.sort((a,b)=>b.date.localeCompare(a.date));
+  else if(sort==='date-asc') f=f.sort((a,b)=>a.date.localeCompare(b.date));
+  else if(sort==='count-desc') f=f.sort((a,b)=>b.count-a.count);
+  else if(sort==='count-asc') f=f.sort((a,b)=>a.count-b.count);
+  else if(sort==='time-desc') f=f.sort((a,b)=>b.time-a.time);
+  else if(sort==='time-asc') f=f.sort((a,b)=>a.time-b.time);
+  else f=f.sort((a,b)=>b.date.localeCompare(a.date));
+
+  const tb=document.getElementById('hist-body');
+
+  if(!f.length){
+    tb.innerHTML='<div class="empty" style="padding:var(--space-16) var(--space-8)"><p>No matching entries.</p></div>';
+    return;
+  }
+
+  tb.innerHTML=f.map(l=>{
+    const s=SUBJECTS.find(x=>x.id===(l.subjects||[])[0]);
+    const subjColor=s?s.color:'var(--color-text-muted)';
+    const subjBg=s?s.bg:'var(--color-surface-dynamic)';
+    const subjName=s?s.name:'Unknown';
+    const ec=l.exam==='ESE'?'badge-ese':'badge-gate';
+    const qt=l.qType||'PYQ';
+    const diffCell=(l.easy||l.medium||l.hard)?
+      `<span style="font-size:var(--text-xs);font-family:var(--font-mono)">
+        <span style="color:var(--color-success)">E:${l.easy||0}</span>
+        <span style="color:var(--color-warning)"> M:${l.medium||0}</span>
+        <span style="color:var(--color-error)"> H:${l.hard||0}</span>
+      </span>`
+      :`<span style="font-size:var(--text-xs);color:var(--color-text-faint)">${l.difficulty||'—'}</span>`;
+    const note=l.notes?(l.notes.length>60?l.notes.slice(0,60)+'…':l.notes):'';
+
+    return`<div style="
+      padding:var(--space-3) var(--space-4);
+      border-bottom:1px solid var(--color-divider)
+    ">
+      <div style="display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-1)">
+        <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-faint);white-space:nowrap">${toDisplay(l.date)}</span>
+        <span class="badge ${ec}">${l.exam}</span>
+        <span class="badge" style="background:var(--color-blue-highlight);color:var(--color-blue)">${qt}</span>
+        <span style="padding:2px 8px;background:${subjBg};color:${subjColor};border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:600">${subjName}</span>
+        <div style="margin-left:auto;display:flex;gap:4px;flex-shrink:0">
+          <button class="btn btn-ghost btn-sm btn-icon" onclick="editLog(${l.id})" title="Edit">✏️</button>
+          <button class="btn btn-ghost btn-sm btn-icon" onclick="deleteLog(${l.id})" title="Delete">✕</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
+        <span style="font-family:var(--font-mono);font-size:var(--text-sm);font-weight:700;color:var(--color-text)">${l.count} Qs</span>
+        <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-muted)">${l.time} min</span>
+        <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-gold);font-weight:600">${l.avgTime} avg</span>
+        ${diffCell}
+        ${note?`<span style="font-size:var(--text-xs);color:var(--color-text-faint);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${note}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAnalytics(){
+  // ── Section 1: Quick Stats ──────────────────────────────
+if(logs.length){
+  const avgPYQ = (logs.reduce((a,l)=>a+l.count,0)/logs.length).toFixed(1);
+  document.getElementById('an-avg-pyq').textContent = avgPYQ;
+
+  const avgDur = (logs.reduce((a,l)=>a+l.time,0)/logs.length).toFixed(1);
+  document.getElementById('an-avg-dur').textContent = avgDur;
+
+  const best = logs.reduce((a,l)=>l.count>a.count?l:a, logs[0]);
+  document.getElementById('an-best-sess').textContent = best.count;
+  document.getElementById('an-best-sess-date').textContent = 'PYQs on '+toDisplay(best.date);
+
+  const today30 = new Date();
+  const last30dates = new Set();
+  for(let i=0;i<30;i++){
+    const d = new Date(today30);
+    d.setDate(d.getDate()-i);
+    const ds = d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    last30dates.add(ds);
+  }
+  const uniqueDays = new Set(logs.filter(l=>last30dates.has(l.date)).map(l=>l.date)).size;
+  document.getElementById('an-consistency').textContent = uniqueDays;
+} else {
+  ['an-avg-pyq','an-avg-dur','an-best-sess','an-consistency'].forEach(id=>{
+    document.getElementById(id).textContent='—';
+  });
+  document.getElementById('an-best-sess-date').textContent='PYQs in one session';
+}
+
+// ── Section 2: GATE vs ESE Time Split ──────────────────
+const gTime = logs.filter(l=>l.exam==='GATE').reduce((a,l)=>a+l.time,0);
+const eTime = logs.filter(l=>l.exam==='ESE').reduce((a,l)=>a+l.time,0);
+const totTime2 = gTime+eTime||1;
+const gPct = Math.round(gTime/totTime2*100);
+const ePct = Math.round(eTime/totTime2*100);
+document.getElementById('an-time-split').innerHTML =
+  '<div style="margin-bottom:var(--space-4)">'+
+    '<div style="display:flex;justify-content:space-between;margin-bottom:4px">'+
+      '<span style="font-size:var(--text-xs);color:var(--color-primary);font-weight:600">GATE '+gPct+'%</span>'+
+      '<span style="font-size:var(--text-xs);color:var(--color-orange);font-weight:600">ESE '+ePct+'%</span>'+
+    '</div>'+
+    '<div style="height:12px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;display:flex">'+
+      '<div style="width:'+gPct+'%;background:var(--color-primary);transition:width .4s ease"></div>'+
+      '<div style="width:'+ePct+'%;background:var(--color-orange);transition:width .4s ease"></div>'+
+    '</div>'+
+  '</div>'+
+  '<div style="display:flex;justify-content:space-around;margin-top:var(--space-3)">'+
+    '<div style="text-align:center">'+
+      '<div style="font-size:var(--text-lg);font-weight:700;color:var(--color-primary)">'+gTime+'m</div>'+
+      '<div style="font-size:var(--text-xs);color:var(--color-text-muted)">GATE total</div>'+
+    '</div>'+
+    '<div style="text-align:center">'+
+      '<div style="font-size:var(--text-lg);font-weight:700;color:var(--color-orange)">'+eTime+'m</div>'+
+      '<div style="font-size:var(--text-xs);color:var(--color-text-muted)">ESE total</div>'+
+    '</div>'+
+  '</div>';
+
+// ── Section 2: Difficulty Comparison ───────────────────
+document.getElementById('an-diff-compare').innerHTML = ['GATE','ESE'].map(exam=>{
+  const el = logs.filter(l=>l.exam===exam);
+  const easy = el.reduce((a,l)=>a+(l.easy||0),0);
+  const med  = el.reduce((a,l)=>a+(l.medium||0),0);
+  const hard = el.reduce((a,l)=>a+(l.hard||0),0);
+  const tot  = easy+med+hard||1;
+  const ePct = Math.round(easy/tot*100);
+  const mPct = Math.round(med/tot*100);
+  const hPct = Math.round(hard/tot*100);
+  return '<div style="margin-bottom:var(--space-4)">'+
+    '<div style="font-size:var(--text-xs);font-weight:600;color:'+(exam==='GATE'?'var(--color-primary)':'var(--color-orange)')+';margin-bottom:var(--space-2)">'+exam+'</div>'+
+    '<div style="height:10px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;display:flex">'+
+      '<div style="width:'+ePct+'%;background:var(--color-success)" title="Easy '+ePct+'%"></div>'+
+      '<div style="width:'+mPct+'%;background:var(--color-warning)" title="Medium '+mPct+'%"></div>'+
+      '<div style="width:'+hPct+'%;background:var(--color-error)" title="Hard '+hPct+'%"></div>'+
+    '</div>'+
+    '<div style="display:flex;gap:var(--space-3);margin-top:var(--space-1)">'+
+      '<span style="font-size:var(--text-xs);color:var(--color-success)">Easy '+ePct+'%</span>'+
+      '<span style="font-size:var(--text-xs);color:var(--color-warning)">Med '+mPct+'%</span>'+
+      '<span style="font-size:var(--text-xs);color:var(--color-error)">Hard '+hPct+'%</span>'+
+    '</div>'+
+  '</div>';
+}).join('');
+
+// ── Section 3: Subject Avg Time/PYQ ────────────────────
+const subjTimeRows = SUBJECTS.map(s=>{
+  const sl = logs.filter(l=>l.subjects.includes(s.id));
+  const totalQ = sl.reduce((a,l)=>a+l.count,0);
+  const totalT = sl.reduce((a,l)=>a+l.time,0);
+  const avg = totalQ>0 ? parseFloat((totalT/totalQ).toFixed(2)) : 0;
+  return{s,avg,totalQ};
+}).filter(r=>r.totalQ>0).sort((a,b)=>b.avg-a.avg);
+const maxAvg = Math.max(...subjTimeRows.map(r=>r.avg),1);
+document.getElementById('an-subj-time').innerHTML = subjTimeRows.length ?
+  subjTimeRows.map(r=>
+    '<div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-divider)">'+
+      '<div style="width:8px;height:8px;border-radius:50%;background:'+r.s.color+';flex-shrink:0"></div>'+
+      '<div style="font-size:var(--text-xs);color:var(--color-text-muted);min-width:130px">'+r.s.name+'</div>'+
+      '<div style="flex:1;height:6px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden">'+
+        '<div style="height:100%;width:'+r.avg/maxAvg*100+'%;background:'+r.s.color+';border-radius:var(--radius-full)"></div>'+
+      '</div>'+
+      '<div style="font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--color-gold);min-width:40px;text-align:right">'+r.avg+'m</div>'+
+    '</div>'
+  ).join('')
+  : '<p style="font-size:var(--text-sm);color:var(--color-text-faint);padding:var(--space-4) 0">No data yet.</p>';
+
+// ── Section 3: Subject Difficulty Split ────────────────
+const subjDiffRows = SUBJECTS.map(s=>{
+  const sl = logs.filter(l=>l.subjects.includes(s.id));
+  const easy = sl.reduce((a,l)=>a+(l.easy||0),0);
+  const med  = sl.reduce((a,l)=>a+(l.medium||0),0);
+  const hard = sl.reduce((a,l)=>a+(l.hard||0),0);
+  const tot  = easy+med+hard||1;
+  if(!tot) return null;
+  return{
+    s, tot,
+    ePct: Math.round(easy/tot*100),
+    mPct: Math.round(med/tot*100),
+    hPct: Math.round(hard/tot*100)
+  };
+}).filter(r=>r!==null).sort((a,b)=>b.hPct-a.hPct);
+document.getElementById('an-subj-diff').innerHTML = subjDiffRows.length ?
+  subjDiffRows.map(r=>
+    '<div style="margin-bottom:var(--space-3)">'+
+      '<div style="display:flex;justify-content:space-between;margin-bottom:3px">'+
+        '<span style="font-size:var(--text-xs);color:'+r.s.color+';font-weight:600">'+r.s.name+'</span>'+
+        '<span style="font-size:var(--text-xs);color:var(--color-text-faint)">'+r.tot+' PYQs</span>'+
+      '</div>'+
+      '<div style="height:8px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;display:flex">'+
+        '<div style="width:'+r.ePct+'%;background:var(--color-success)" title="Easy '+r.ePct+'%"></div>'+
+        '<div style="width:'+r.mPct+'%;background:var(--color-warning)" title="Medium '+r.mPct+'%"></div>'+
+        '<div style="width:'+r.hPct+'%;background:var(--color-error)" title="Hard '+r.hPct+'%"></div>'+
+      '</div>'+
+    '</div>'
+  ).join('')
+  : '<p style="font-size:var(--text-sm);color:var(--color-text-faint);padding:var(--space-4) 0">No data yet.</p>';
+// Section 4 Weekly Trend
+const s4days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const s4this=[0,0,0,0,0,0,0];
+const s4last=[0,0,0,0,0,0,0];
+const s4now=new Date();
+logs.forEach(function(l){
+  const [ly1,lm1,ld1]=l.date.split('-').map(Number);
+  const ld=new Date(ly1,lm1-1,ld1);
+  const diff=Math.floor((s4now-ld)/86400000);
+  if(diff>=0&&diff<7) s4this[ld.getDay()]+=l.count;
+  if(diff>=7&&diff<14) s4last[ld.getDay()]+=l.count;
+});
+const s4max=Math.max.apply(null,s4this.concat(s4last).concat([1]));
+const s4tt=s4this.reduce(function(a,b){return a+b;},0);
+const s4lt=s4last.reduce(function(a,b){return a+b;},0);
+document.getElementById('an-weekly').innerHTML=
+  '<div style="display:flex;align-items:flex-end;gap:4px;height:100px;padding-bottom:20px;border-bottom:1px solid var(--color-divider);margin-bottom:var(--space-3)">'
+  +s4days.map(function(day,i){
+    const th=Math.round(s4this[i]/s4max*80);
+    const la=Math.round(s4last[i]/s4max*80);
+    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center">'
+      +'<div style="width:100%;display:flex;gap:2px;align-items:flex-end;height:80px">'
+      +'<div style="flex:1;background:var(--color-primary);border-radius:3px 3px 0 0;height:'+th+'px;min-height:'+(s4this[i]>0?3:0)+'px" title="This week: '+s4this[i]+'"></div>'
+      +'<div style="flex:1;background:var(--color-surface-dynamic);border-radius:3px 3px 0 0;height:'+la+'px;min-height:'+(s4last[i]>0?3:0)+'px" title="Last week: '+s4last[i]+'"></div>'
+      +'</div>'
+      +'<div style="font-size:9px;color:var(--color-text-faint);margin-top:4px">'+day+'</div>'
+      +'</div>';
+  }).join('')
+  +'</div>'
+  +'<div style="display:flex;gap:var(--space-4)">'
+  +'<span style="font-size:var(--text-xs);color:var(--color-text-muted);display:flex;align-items:center;gap:4px">'
+  +'<span style="display:inline-block;width:10px;height:10px;background:var(--color-primary);border-radius:2px"></span>'
+  +'This week: '+s4tt+' PYQs</span>'
+  +'<span style="font-size:var(--text-xs);color:var(--color-text-muted);display:flex;align-items:center;gap:4px">'
+  +'<span style="display:inline-block;width:10px;height:10px;background:var(--color-surface-dynamic);border-radius:2px"></span>'
+  +'Last week: '+s4lt+' PYQs</span>'
+  +'</div>';
+
+// Section 4 Monthly Progress
+const s4mo={};
+logs.forEach(function(l){
+  const key=l.date.slice(0,7);
+  s4mo[key]=(s4mo[key]||0)+l.count;
+});
+const s4mk=Object.keys(s4mo).sort(function(a,b){return a.localeCompare(b);});
+const s4mm=Math.max.apply(null,Object.values(s4mo).concat([1]));
+document.getElementById('an-monthly').innerHTML=s4mk.length
+  ?'<div style="display:flex;align-items:flex-end;gap:6px;height:120px;padding-bottom:20px;border-bottom:1px solid var(--color-divider);margin-bottom:var(--space-3)">'
+  +s4mk.map(function(key){
+    const p=key.split('-');
+    const lbl=new Date(parseInt(p[0]),parseInt(p[1])-1,1).toLocaleDateString('en-IN',{month:'short',year:'2-digit'});
+    const val=s4mo[key];
+    const h=Math.round(val/s4mm*90);
+    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center">'
+      +'<div style="font-size:9px;color:var(--color-text-faint);margin-bottom:2px">'+val+'</div>'
+      +'<div style="width:100%;background:var(--color-primary);border-radius:3px 3px 0 0;height:'+h+'px;min-height:4px"></div>'
+      +'<div style="font-size:9px;color:var(--color-text-faint);margin-top:4px">'+lbl+'</div>'
+      +'</div>';
+  }).join('')
+  +'</div>'
+  +'<div style="font-size:var(--text-xs);color:var(--color-text-muted)">Total months tracked: '+s4mk.length+'</div>'
+  :'<p style="font-size:var(--text-sm);color:var(--color-text-faint);padding:var(--space-4) 0">No data yet.</p>';
+
+// Section 5 Day of Week
+const s5days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const s5c=[0,0,0,0,0,0,0];
+logs.forEach(function(l){
+  const [ly2,lm2,ld2]=l.date.split('-').map(Number);
+  const ld=new Date(ly2,lm2-1,ld2);
+  s5c[ld.getDay()]+=l.count;
+});
+const s5max=Math.max.apply(null,s5c.concat([1]));
+const s5mi=s5c.indexOf(Math.max.apply(null,s5c));
+document.getElementById('an-dow').innerHTML=
+  '<div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:20px;border-bottom:1px solid var(--color-divider);margin-bottom:var(--space-3)">'
+  +s5days.map(function(day,i){
+    const h=Math.round(s5c[i]/s5max*90);
+    const ismax=i===s5mi&&s5c[i]>0;
+    return '<div style="flex:1;display:flex;flex-direction:column;align-items:center">'
+      +'<div style="font-size:9px;color:'+(ismax?'var(--color-gold)':'var(--color-text-faint)')+';margin-bottom:2px;font-weight:'+(ismax?700:400)+'">'+s5c[i]+'</div>'
+      +'<div style="width:100%;background:'+(ismax?'var(--color-gold)':'var(--color-primary)')+';border-radius:3px 3px 0 0;height:'+h+'px;min-height:'+(s5c[i]>0?4:0)+'px"></div>'
+      +'<div style="font-size:var(--text-xs);color:'+(ismax?'var(--color-gold)':'var(--color-text-faint)')+';margin-top:4px;font-weight:'+(ismax?700:400)+'">'+day+'</div>'
+      +'</div>';
+  }).join('')
+  +'</div>'
+  +'<div style="font-size:var(--text-xs);color:var(--color-text-muted)">'
+  +(s5c.some(function(c){return c>0;})
+    ?'Most productive day: <span style="color:var(--color-gold);font-weight:600">'+s5days[s5mi]+'</span> with '+s5c[s5mi]+' PYQs'
+    :'Log sessions to see your most productive day.')
+  +'</div>';
+
+  ['GATE','ESE'].forEach(exam=>{
+    const el=document.getElementById('an-'+exam.toLowerCase());
+    const rows=SUBJECTS.filter(s => s.exams.includes(exam)).map(s=>{
+      const c=logs.filter(l=>l.subjects.includes(s.id)&&(l.exam===exam)).reduce((a,l)=>a+l.count,0);
+      return{s,c};
+    }).sort((a,b)=>b.c-a.c);
+    const mx=Math.max(...rows.map(r=>r.c),1);
+    if(!rows.some(r=>r.c>0)){
+      el.innerHTML='<p style="font-size:var(--text-sm);color:var(--color-text-faint);padding:var(--space-4) 0">No '+exam+' data yet.</p>';
+      return;
+    }
+    el.innerHTML=rows.map(r=>`<div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-divider)"><div style="width:8px;height:8px;border-radius:50%;background:${r.s.color};flex-shrink:0"></div><div style="font-size:var(--text-xs);color:var(--color-text-muted);min-width:130px">${r.s.name}</div><div style="flex:1;height:6px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden"><div style="height:100%;width:${r.c/mx*100}%;background:${exam==='GATE'?'var(--color-primary)':'var(--color-orange)'};border-radius:var(--radius-full)"></div></div><div style="font-family:var(--font-mono);font-size:var(--text-xs);font-weight:700;color:var(--color-text);min-width:24px;text-align:right">${r.c}</div></div>`).join('');
+  });
+
+  const days=[];
+  for(let i=13;i>=0;i--){
+    const d=new Date();
+    d.setDate(d.getDate()-i);
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const c=logs.filter(l=>l.date===ds).reduce((a,l)=>a+l.count,0);
+    days.push({ds,c,lbl:d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})});
+  }
+  const mx2=Math.max(...days.map(d=>d.c),1);
+  document.getElementById('barchart').innerHTML=days.map(d=>`<div class="bar-col" title="${d.lbl}: ${d.c} PYQs"><div class="bar-fill" style="height:${Math.max(d.c/mx2*100,d.c>0?8:3)}px;background:${d.c>0?'var(--color-primary)':'var(--color-surface-dynamic)'}"></div></div>`).join('');
+  document.getElementById('bar-labs').innerHTML=days.map((d,i)=>`<div style="flex:1;font-size:10px;color:var(--color-text-faint);text-align:center;${i%2!==0?'visibility:hidden':''}">${d.lbl}</div>`).join('');
+
+  const atEl=document.getElementById('an-time');
+  if(!logs.length){
+    atEl.innerHTML='<p style="font-size:var(--text-sm);color:var(--color-text-faint)">No data yet.</p>';
+    return;
+  }
+  const sortedLogs=[...logs].sort((a,b)=>dateDesc(b.date,a.date));
+  const rows2=sortedLogs.map(l=>{
+    const sn=l.subjects.map(id=>SUBJECTS.find(s=>s.id===id)?.name||id).join(', ');
+    const ec=l.exam==='ESE'?'badge-ese':l.exam==='BOTH'?'badge-both':'badge-gate';
+    const dc='badge-'+l.difficulty.toLowerCase();
+    return '<tr><td class="mono">'+toDisplay(l.date)+'</td><td><span class="badge '+ec+'">'+l.exam+'</span></td><td style="font-size:var(--text-xs);color:var(--color-text-muted)">'+sn+'</td><td class="mono">'+l.count+'</td><td class="mono">'+l.time+'</td><td class="mono" style="color:var(--color-gold);font-weight:700">'+l.avgTime+'</td><td><span class="badge '+dc+'">'+l.difficulty+'</span></td></tr>';
+  }).join('');
+  atEl.innerHTML='<div class="table-wrap"><table class="data-table"><thead><tr><th style="min-width:90px">Date</th><th>Exam</th><th>Subjects</th><th>PYQs</th><th>Time (min)</th><th>Avg min/Q</th><th>Difficulty</th></tr></thead><tbody>'+rows2+'</tbody></table></div>';
+}
+
+
+let selExam2='GATE',selDiff2='',selSubjs2=[];
+
+function setExam2(t){
+  selExam2=t;
+  document.querySelectorAll('#exam-toggle-2 .exam-toggle-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`#exam-toggle-2 .exam-toggle-btn[data-exam="${t}"]`).classList.add('active');
+}
+function setDiff2(d){
+  selDiff2=d;
+  document.querySelectorAll('[data-d2]').forEach(b=>{b.className='diff-btn';if(b.dataset.d2===d)b.classList.add('active-'+d.toLowerCase());});
+}
+function calcAvg2(){
+  const c=+document.getElementById('f2-count').value,t=+document.getElementById('f2-time').value;
+  const h=document.getElementById('avg-hint2');
+  if(c>0&&t>0){h.textContent='Avg per PYQ: '+(t/c).toFixed(2)+' min';h.style.color='var(--color-primary)';}
+  else{h.textContent='Avg per PYQ: —';h.style.color='';}
+}
+
+function saveLog2(){
+  const date=document.getElementById('f2-date').value;
+  const count=parseInt(document.getElementById('f2-count').value);
+  const time=parseInt(document.getElementById('f2-time').value);
+  const notes=document.getElementById('f2-notes').value.trim();
+  const year=document.getElementById('f2-year').value.trim();
+  if(!date){alert('Select a date.');return;}
+  if(!count||count<1){alert('Enter PYQs solved.');return;}
+  if(!time||time<1){alert('Enter time spent.');return;}
+  if(!selDiff2){alert('Select difficulty.');return;}
+  if(!selSubjs2.length){alert('Select at least one subject.');return;}
+  const entry={id:Date.now(),date,exam:selExam2,count,time,avgTime:parseFloat((time/count).toFixed(2)),difficulty:selDiff2,subjects:[...selSubjs2],notes,year};
+  logs.unshift(entry);
+  try{localStorage.setItem('pyq-logs',JSON.stringify(logs));}catch(e){}
+  showToast('✓ Entry saved — '+count+' PYQs logged!');
+  resetForm2();updateAll();
+}
+
+function exportLogsJSON(){
+  const blob = new Blob([JSON.stringify(logs, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pyq-logs-backup.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('JSON backup downloaded');
+}
+
+function exportLogsCSV(){
+  const headers = ['id','date','exam','count','time','avgTime','difficulty','subjects','year','notes'];
+  const rows = logs.map(l => [
+    l.id,
+    l.date,
+    l.exam,
+    l.count,
+    l.time,
+    l.avgTime,
+    l.difficulty,
+    (l.subjects || []).map(id => {
+      const s = SUBJECTS.find(su => su.id === id);
+      return s ? s.name : id;
+    }).join('|'),
+    l.year || '',
+    (l.notes || '').replace(/\n/g,' ').replace(/"/g,'""')
+  ]);
+
+  const csv = [
+    headers.join(','),
+    ...rows.map(r => r.map(v => `"${String(v ?? '')}"`).join(','))
+  ].join('\n');
+
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pyq-logs-backup.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('CSV backup downloaded');
+}
+
+function importLogs(event){
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      const imported = JSON.parse(e.target.result);
+      if(!Array.isArray(imported)) throw new Error('Invalid format');
+
+      const normalized = imported
+        .filter(x => x && typeof x === 'object')
+        .map(x => ({
+          id: x.id || Date.now() + Math.floor(Math.random()*10000),
+          date: x.date ? (toISO(String(x.date)) || localToday()) : localToday(),
+          exam: x.exam || 'GATE',
+          count: Number(x.count || 0),
+          time: Number(x.time || 0),
+          avgTime: Number(
+            x.avgTime ||
+            ((x.time && x.count) ? (x.time/x.count).toFixed(2) : 0)
+          ),
+          difficulty: x.difficulty || 'Medium',
+          subjects: Array.isArray(x.subjects) ? x.subjects : [],
+          year: x.year || '',
+          notes: x.notes || ''
+        }))
+        .filter(x => x.count > 0 && x.time > 0);
+
+      if(!normalized.length) throw new Error('No valid entries found');
+
+      const merge = confirm(
+        'OK = merge with current logs, Cancel = replace current logs.'
+      );
+
+      logs = merge ? [...normalized, ...logs] : normalized;
+      logs.sort((a,b) => dateDesc(a.date, b.date) || (b.id - a.id));
+
+      localStorage.setItem('pyq-logs', JSON.stringify(logs));
+      updateAll();
+      renderHistory();
+      renderAnalytics();
+      showToast('Logs imported successfully');
+    } catch(err){
+      alert('Import failed. Please choose a valid JSON backup file.');
+    } finally {
+      event.target.value = '';
+    }
+  };
+  reader.readAsText(file);
+}
+
+function calcStreak() {
+  const best = parseInt(localStorage.getItem('pyq-best-streak')) || 0;
+  if (!logs.length) return { current: 0, best };
+
+  // Unique dates in DD-MM-YYYY, sorted descending
+  const dates = [...new Set(logs.map(l => l.date))].sort(dateDesc);
+
+  const today = localToday();
+  const yesterday = localYesterday();
+
+  // Broken if most recent log isn't today or yesterday
+  if (dates[0] !== today && dates[0] !== yesterday) {
+    return { current: 0, best };
+  }
+
+  let streak = 1;
+  for (let i = 1; i < dates.length; i++) {
+    const diff = dateDiffDays(dates[i - 1], dates[i]);
+    if (diff === 1) streak++;
+    else break;
+  }
+
+  let newBest = best;
+  if (streak > newBest) {
+    newBest = streak;
+    localStorage.setItem('pyq-best-streak', newBest);
+  }
+
+  return { current: streak, best: newBest };
+}
+
+function updateStreakUI() {
+  const { current, best } = calcStreak();
+
+  // Dashboard KPI cards
+  const kcEl = document.getElementById('kpi-streak-current');
+  const kbEl = document.getElementById('kpi-streak-best');
+  const ksEl = document.getElementById('kpi-streak-sub');
+  if (kcEl) kcEl.textContent = current;
+  if (kbEl) kbEl.textContent = best;
+  if (ksEl) ksEl.textContent = current === 0 ? 'log today to start!' :
+    current === 1 ? 'started today 💪' : 'keep it going! 🔥';
+
+  // Sidebar streak line
+  const sbEl = document.getElementById('sidebar-streak');
+  if (sbEl) {
+    sbEl.textContent = current > 0 ? `🔥 ${current} day streak` : '💤 No active streak';
+    sbEl.style.color = current > 0 ? 'var(--color-warning)' : 'var(--color-text-faint)';
+  }
+}
+
+function updateWeakAlerts(){
+  const listEl = document.getElementById('weak-alert-list');
+  const countEl = document.getElementById('weak-count');
+  if(!listEl||!countEl) return;
+
+  // Overall avg time per PYQ across all logs
+  const totalQ = logs.reduce((a,l)=>a+l.count,0);
+  const totalT = logs.reduce((a,l)=>a+l.time,0);
+  const overallAvg = totalQ>0 ? totalT/totalQ : 0;
+
+  // Last 30 days date set
+  const now = new Date();
+  const last30 = new Set();
+  for(let i=0;i<30;i++){
+    const d=new Date(now);
+    d.setDate(d.getDate()-i);
+    last30.add(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+  }
+
+  // Determine exam context from most recent log
+  const recentExam = logs.length ? logs[0].exam : 'BOTH';
+  const examContext = recentExam==='BOTH' ? ['GATE','ESE'] : [recentExam];
+
+  // Filter subjects relevant to current exam context
+  const relevantSubjects = SUBJECTS;
+
+  const alerts = [];
+
+  relevantSubjects.forEach(function(s){
+    const sl = logs.filter(l=>l.subjects.includes(s.id));
+    const tq = sl.reduce((a,l)=>a+l.count,0);
+
+    // Critical — never attempted
+    if(tq===0){
+      alerts.push({s:s, severity:'critical', reason:'Never attempted'});
+      return;
+    }
+
+    // Neglected — no logs in last 30 days
+    const recentLogs = sl.filter(l=>last30.has(l.date));
+    if(recentLogs.length===0){
+      alerts.push({s:s, severity:'neglected', reason:'Not studied in 30+ days'});
+      return;
+    }
+
+    // Warning — high difficulty
+    const hardQ = sl.reduce((a,l)=>a+(l.hard||0),0);
+    const tq2   = sl.reduce((a,l)=>a+(l.easy||0)+(l.medium||0)+(l.hard||0),0)||tq;
+    if(tq>=10 && hardQ/tq2>0.5){
+      alerts.push({s:s, severity:'warning', reason:Math.round(hardQ/tq*100)+'% PYQs marked Hard'});
+      return;
+    }
+
+    // Warning — slow speed (2x overall avg)
+    const tt = sl.reduce((a,l)=>a+l.time,0);
+    const subjAvg = tq>0 ? tt/tq : 0;
+    if(overallAvg>0 && subjAvg>=overallAvg*2 && tq>=5){
+      alerts.push({s:s, severity:'warning', reason:'Avg '+subjAvg.toFixed(1)+'min/Q — '+Math.round(subjAvg/overallAvg)+'x slower than average'});
+      return;
+    }
+
+    // Warning — low attempts
+    if(tq<10){
+      alerts.push({s:s, severity:'warning', reason:'Only '+tq+' PYQs attempted'});
+      return;
+    }
+  });
+
+  // Sort: critical first, then neglected, then warning
+  const order = {critical:0, neglected:1, warning:2};
+  alerts.sort((a,b)=>order[a.severity]-order[b.severity]);
+
+  // Update count badge
+  countEl.textContent = alerts.length > 0 ? alerts.length+' subjects' : '';
+
+  // Update sidebar dashboard badge
+  const navDash = document.getElementById('nav-dashboard');
+  if(navDash){
+    let badge = navDash.querySelector('.weak-badge');
+    if(alerts.filter(a=>a.severity==='critical').length>0){
+      if(!badge){
+        badge = document.createElement('span');
+        badge.className='weak-badge nav-count';
+        badge.style.cssText='margin-left:auto;background:var(--color-error-highlight);color:var(--color-error)';
+        navDash.appendChild(badge);
+      }
+      badge.textContent = alerts.filter(a=>a.severity==='critical').length;
+    } else if(badge){
+      badge.remove();
+    }
+  }
+
+  if(!alerts.length){
+    listEl.innerHTML=
+      '<div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) 0;color:var(--color-success)">'+
+      '<span style="font-size:1.2em">✅</span>'+
+      '<span style="font-size:var(--text-sm);font-weight:600">All subjects on track!</span>'+
+      '</div>';
+    return;
+  }
+
+  const icons = {critical:'🔴', neglected:'🟠', warning:'🟡'};
+  const colors = {
+    critical:'var(--color-error)',
+    neglected:'var(--color-orange)',
+    warning:'var(--color-warning)'
+  };
+  const bgs = {
+    critical:'var(--color-error-highlight)',
+    neglected:'var(--color-orange-highlight)',
+    warning:'var(--color-warning-highlight)'
+  };
+
+  listEl.innerHTML = alerts.map(function(a){
+    return '<div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:'+bgs[a.severity]+';margin-bottom:var(--space-2);cursor:pointer" onclick="filterBySubj(\''+a.s.id+'\')">'+
+      '<span style="font-size:1em">'+icons[a.severity]+'</span>'+
+      '<span style="flex:1;font-size:var(--text-sm);font-weight:600;color:'+colors[a.severity]+'">'+a.s.name+'</span>'+
+      '<span style="font-size:var(--text-xs);color:var(--color-text-muted)">'+a.reason+'</span>'+
+      '<span style="font-size:var(--text-xs);color:var(--color-text-faint)">→</span>'+
+    '</div>';
+  }).join('');
+}
+
+// ── Edit Log ────────────────────────────────────────────
+let editingId = null;
+let editSelExam = 'GATE';
+let editSelQType = 'PYQ';
+let editSelSubjs = [];
+
+function editLog(id){
+  const l = logs.find(x => x.id === id);
+  if(!l) return;
+  editingId = id;
+
+  // Populate fields
+  document.getElementById('e-date').value = toInput(l.date);
+  document.getElementById('e-count').value = l.count;
+  document.getElementById('e-time').value = l.time;
+  document.getElementById('e-year').value = l.year || '';
+  document.getElementById('e-notes').value = l.notes || '';
+  document.getElementById('e-easy').value = l.easy || '';
+  document.getElementById('e-medium').value = l.medium || '';
+  document.getElementById('e-hard').value = l.hard || '';
+  document.getElementById('e-avg-hint').textContent = 'Avg per Q: ' + l.avgTime + ' min';
+
+  // Exam toggle
+  editSelExam = l.exam || 'GATE';
+  document.querySelectorAll('#e-exam-toggle .exam-toggle-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.exam === editSelExam);
+  });
+
+  // Question type
+  editSelQType = l.qType || 'PYQ';
+  document.querySelectorAll('[data-eqt]').forEach(b => {
+    b.className = 'diff-btn' + (b.dataset.eqt === editSelQType ? ' active-easy' : '');
+  });
+
+  // Subjects
+  editSelSubjs = [...(l.subjects || [])];
+  buildEditSubjSel();
+
+  // Show modal
+  document.getElementById('edit-modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function buildEditSubjSel(){
+  const filtered = SUBJECTS.filter(s =>
+    editSelExam === 'BOTH' ? true : s.exams.includes(editSelExam)
+  );
+  document.getElementById('e-subj-sel').innerHTML = filtered.map(s => {
+    const selected = editSelSubjs.includes(s.id);
+    return `<button type="button" class="subject-check" id="esck-${s.id}"
+      style="background:${selected ? s.bg : 'var(--color-surface-offset)'};
+             color:${selected ? s.color : 'var(--color-text-muted)'};
+             border-color:${selected ? s.color : 'var(--color-border)'}"
+      onclick="toggleEditSubj('${s.id}',this)">
+      ${s.name}
+    </button>`;
+  }).join('');
+}
+
+function toggleEditSubj(id, el){
+  const s = SUBJECTS.find(x=>x.id===id);
+  const i = editSelSubjs.indexOf(id);
+  if(i > -1){
+    editSelSubjs.splice(i,1);
+    el.style.background='var(--color-surface-offset)';
+    el.style.color='var(--color-text-muted)';
+    el.style.borderColor='var(--color-border)';
+  } else {
+    // limit to 1
+    if(editSelSubjs.length >= 1){
+      const prevId = editSelSubjs[0];
+      editSelSubjs.splice(0,1);
+      const prevEl = document.getElementById('esck-'+prevId);
+      if(prevEl){
+        prevEl.style.background='var(--color-surface-offset)';
+        prevEl.style.color='var(--color-text-muted)';
+        prevEl.style.borderColor='var(--color-border)';
+      }
+    }
+    editSelSubjs.push(id);
+    el.style.background=s.bg;
+    el.style.color=s.color;
+    el.style.borderColor=s.color;
+  }
+}
+
+function setEditExam(t){
+  editSelExam = t;
+  document.querySelectorAll('#e-exam-toggle .exam-toggle-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.exam === t);
+  });
+  editSelSubjs = [];
+  buildEditSubjSel();
+}
+
+function setEditQType(t){
+  editSelQType = t;
+  document.querySelectorAll('[data-eqt]').forEach(b => {
+    b.className = 'diff-btn' + (b.dataset.eqt === t ? ' active-easy' : '');
+  });
+}
+
+function calcEditAvg(){
+  const c = document.getElementById('e-count').value;
+  const t = document.getElementById('e-time').value;
+  const h = document.getElementById('e-avg-hint');
+  if(c > 0 && t > 0){
+    h.textContent = 'Avg per Q: ' + (t/c).toFixed(2) + ' min';
+    h.style.color = 'var(--color-primary)';
+  } else {
+    h.textContent = 'Avg per Q: —';
+    h.style.color = '';
+  }
+}
+
+function saveEdit(){
+  const rawDate = document.getElementById('e-date').value;
+  const date = rawDate;
+  const count = parseInt(document.getElementById('e-count').value);
+  const time = parseInt(document.getElementById('e-time').value);
+  const year = document.getElementById('e-year').value.trim();
+  const notes = document.getElementById('e-notes').value.trim();
+  const easy = parseInt(document.getElementById('e-easy').value) || 0;
+  const medium = parseInt(document.getElementById('e-medium').value) || 0;
+  const hard = parseInt(document.getElementById('e-hard').value) || 0;
+
+  if(!date){ alert('Select a date.'); return; }
+  if(!count || count < 1){ alert('Enter questions solved.'); return; }
+  if(!time || time < 1){ alert('Enter time spent.'); return; }
+  if(!editSelSubjs.length){ alert('Select at least one subject.'); return; }
+
+  // Auto difficulty label
+  const sum = easy + medium + hard;
+  let diffLabel = 'Mixed';
+  if(sum === 0) diffLabel = 'Mixed';
+  else if(easy === sum) diffLabel = 'Easy';
+  else if(medium === sum) diffLabel = 'Medium';
+  else if(hard === sum) diffLabel = 'Hard';
+
+  const idx = logs.findIndex(x => x.id === editingId);
+  if(idx === -1) return;
+
+  logs[idx] = {
+    ...logs[idx],
+    date: toDisplay(date),
+    exam: editSelExam,
+    qType: editSelQType,
+    count,
+    time,
+    avgTime: parseFloat((time/count).toFixed(2)),
+    difficulty: diffLabel,
+    easy,
+    medium,
+    hard,
+    subjects: [...editSelSubjs],
+    year,
+    notes
+  };
+
+  try{ localStorage.setItem('pyq-logs', JSON.stringify(logs)); } catch(e){}
+  closeEditModal();
+  updateAll();
+  renderHistory();
+  showToast('Log updated successfully!');
+}
+
+function closeEditModal(event){
+  // If clicking overlay background only — not the modal card itself
+  if(event && event.target !== document.getElementById('edit-modal')) return;
+  document.getElementById('edit-modal').classList.remove('show');
+  document.body.style.overflow = '';
+  editingId = null;
+}
+
+function checkBackupReminder(){
+  if(!logs.length) return;
+  const card = document.getElementById('backup-reminder-card');
+  const badge = document.getElementById('backup-days-badge');
+  if(!card) return;
+
+  const lastBackup = localStorage.getItem('pyq-last-backup');
+  const dismissed = localStorage.getItem('pyq-backup-dismissed');
+
+  const now = new Date();
+
+  // Check if dismissed today
+  if(dismissed){
+    const dismissedDate = new Date(parseInt(dismissed));
+    const diffDays = Math.floor((now - dismissedDate) / 86400000);
+    if(diffDays < 1){
+      card.style.display = 'none';
+      return;
+    }
+  }
+
+  if(!lastBackup){
+    // Never backed up
+    card.style.display = 'block';
+    badge.textContent = 'Never backed up!';
+    badge.style.background = 'var(--color-error-highlight)';
+    badge.style.color = 'var(--color-error)';
+    return;
+  }
+
+  const lastDate = new Date(parseInt(lastBackup));
+  const daysSince = Math.floor((now - lastDate) / 86400000);
+
+  if(daysSince >= 7){
+    card.style.display = 'block';
+    badge.textContent = daysSince + ' days since last backup';
+    badge.style.background = daysSince >= 14
+      ? 'var(--color-error-highlight)'
+      : 'var(--color-warning-highlight)';
+    badge.style.color = daysSince >= 14
+      ? 'var(--color-error)'
+      : 'var(--color-warning)';
+  } else {
+    card.style.display = 'none';
+  }
+}
+
+function markBackupDone(){
+  localStorage.setItem('pyq-last-backup', Date.now().toString());
+  localStorage.removeItem('pyq-backup-dismissed');
+  const card = document.getElementById('backup-reminder-card');
+  if(card) card.style.display = 'none';
+  showToast('Backup saved! Stay safe 💾');
+}
+
+function dismissBackupReminder(){
+  localStorage.setItem('pyq-backup-dismissed', Date.now().toString());
+  const card = document.getElementById('backup-reminder-card');
+  if(card) card.style.display = 'none';
+}
+
+// Google Drive Sync
+function saveGDriveURL(){
+  const url = document.getElementById('gdrive-url').value.trim();
+  if(url) localStorage.setItem('pyq-gdrive-url', url);
+  updateGDriveStatus();
+}
+
+function updateGDriveStatus(){
+  const url = localStorage.getItem('pyq-gdrive-url');
+  const lastSync = localStorage.getItem('pyq-gdrive-last-sync');
+  const statusEl = document.getElementById('gdrive-status');
+  const urlInput = document.getElementById('gdrive-url');
+  if(!statusEl) return;
+
+  if(urlInput && url) urlInput.value = url;
+
+  if(!url){
+    statusEl.textContent = 'Not configured';
+    statusEl.style.color = 'var(--color-text-faint)';
+    return;
+  }
+  if(lastSync){
+    const d = new Date(parseInt(lastSync));
+    const dd = String(d.getDate()).padStart(2,'0');
+    const mm = String(d.getMonth()+1).padStart(2,'0');
+    const yyyy = d.getFullYear();
+    const hh = String(d.getHours()).padStart(2,'0');
+    const min = String(d.getMinutes()).padStart(2,'0');
+    statusEl.textContent = 'Last sync: '+dd+'-'+mm+'-'+yyyy+' '+hh+':'+min;
+    statusEl.style.color = 'var(--color-success)';
+  } else {
+    statusEl.textContent = 'URL saved — not synced yet';
+    statusEl.style.color = 'var(--color-warning)';
+  }
+}
+
+function gdriveBackup(){
+  const url = localStorage.getItem('pyq-gdrive-url');
+  const logEl = document.getElementById('gdrive-log');
+  if(!url){ logEl.textContent='⚠️ Please paste your Apps Script URL first.'; logEl.style.color='var(--color-warning)'; return; }
+  if(!logs.length){ logEl.textContent='⚠️ No logs to backup.'; return; }
+  logEl.textContent='⏳ Backing up...';
+  logEl.style.color='var(--color-text-faint)';
+
+  fetch(url, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'text/plain'},
+    body: JSON.stringify({action:'backup', logs})
+  })
+  .then(() => {
+    localStorage.setItem('pyq-gdrive-last-sync', Date.now().toString());
+    markBackupDone();
+    updateGDriveStatus();
+    logEl.textContent='✅ Backup sent! Check your Google Sheet to confirm.';
+    logEl.style.color='var(--color-success)';
+  })
+  .catch(() => {
+    logEl.textContent='❌ Failed to connect. Check your URL.';
+    logEl.style.color='var(--color-error)';
+  });
+}
+
+function gdriveRestore(){
+  const url = localStorage.getItem('pyq-gdrive-url');
+  const logEl = document.getElementById('gdrive-log');
+  if(!url){ logEl.textContent='⚠️ Please paste your Apps Script URL first.'; logEl.style.color='var(--color-warning)'; return; }
+  if(!confirm('This will replace your current logs with data from Google Drive. Continue?')) return;
+  logEl.textContent='⏳ Restoring...';
+  logEl.style.color='var(--color-text-faint)';
+
+  fetch(url+'?action=restore')
+  .then(r=>r.json())
+  .then(data=>{
+    if(data.status==='ok' && Array.isArray(data.logs) && data.logs.length){
+      logs = data.logs.map(l => ({
+        ...l,
+        date: l.date ? (toISO(String(l.date)) || localToday()) : localToday()
+      }));
+      localStorage.setItem('pyq-logs', JSON.stringify(logs));
+      updateAll(); renderHistory(); renderAnalytics();
+      logEl.textContent='✅ Restored '+logs.length+' entries from Google Drive.';
+      logEl.style.color='var(--color-success)';
+      showToast('Logs restored from Google Drive!');
+    } else {
+      logEl.textContent='⚠️ No data found in Google Sheet.';
+      logEl.style.color='var(--color-warning)';
+    }
+  })
+  .catch(()=>{
+    logEl.textContent='❌ Failed to connect. Check your URL.';
+    logEl.style.color='var(--color-error)';
+  });
+}
+
+function renderReport(){
+  const examFilter = document.getElementById('rpt-exam').value;
+  const sortBy = document.getElementById('rpt-sort').value;
+
+  // Filter subjects by exam
+  const subjects = SUBJECTS.filter(s =>
+    examFilter === 'ALL' ? true : s.exams.includes(examFilter)
+  );
+
+  // Build data per subject
+  const now = new Date();
+  const data = subjects.map(s => {
+    const sl = logs.filter(l => l.subjects.includes(s.id));
+    const totalQ = sl.reduce((a,l) => a+l.count, 0);
+    const totalT = sl.reduce((a,l) => a+l.time, 0);
+    const avgTime = totalQ > 0 ? parseFloat((totalT/totalQ).toFixed(2)) : 0;
+    const sessions = sl.length;
+
+    // Easy Medium Hard
+    const easy = sl.reduce((a,l) => a+(l.easy||0), 0);
+    const medium = sl.reduce((a,l) => a+(l.medium||0), 0);
+    const hard = sl.reduce((a,l) => a+(l.hard||0), 0);
+    const diffTotal = easy+medium+hard;
+
+    // GATE vs ESE
+    const gateQ = sl.filter(l=>l.exam==='GATE').reduce((a,l)=>a+l.count,0);
+    const eseQ = sl.filter(l=>l.exam==='ESE').reduce((a,l)=>a+l.count,0);
+
+    // Question type
+    const pyqQ = sl.filter(l=>(l.qType||'PYQ')==='PYQ').reduce((a,l)=>a+l.count,0);
+    const practQ = sl.filter(l=>l.qType==='Practice').reduce((a,l)=>a+l.count,0);
+    const mixQ = sl.filter(l=>l.qType==='Mixed').reduce((a,l)=>a+l.count,0);
+
+    // Last studied
+    let lastDate = null;
+    let daysSince = null;
+    if(sl.length){
+      const sorted = [...sl].sort((a,b)=>dateDesc(a.date,b.date));
+      lastDate = sorted[0].date;
+      const [ry,rm,rd] = lastDate.split('-').map(Number);
+      const ld = new Date(ry, rm-1, rd);
+      daysSince = Math.floor((now - ld) / 86400000);
+    }
+
+    // Status
+    let status = 'neglected';
+    if(totalQ === 0) status = 'never';
+    else if(daysSince <= 14) status = 'active';
+    else if(daysSince <= 30) status = 'idle';
+    else status = 'neglected';
+
+    return {s, totalQ, totalT, avgTime, sessions, easy, medium, hard,
+            diffTotal, gateQ, eseQ, pyqQ, practQ, mixQ,
+            lastDate, daysSince, status};
+  });
+
+  // Sort
+  if(sortBy==='count-desc') data.sort((a,b)=>b.totalQ-a.totalQ);
+  else if(sortBy==='count-asc') data.sort((a,b)=>a.totalQ-b.totalQ);
+  else if(sortBy==='recent') data.sort((a,b)=>{
+    if(!a.lastDate && !b.lastDate) return 0;
+    if(!a.lastDate) return 1;
+    if(!b.lastDate) return -1;
+    return dateDesc(a.lastDate, b.lastDate);
+  });
+  else if(sortBy==='oldest') data.sort((a,b)=>{
+    if(!a.lastDate && !b.lastDate) return 0;
+    if(!a.lastDate) return 1;
+    if(!b.lastDate) return -1;
+    return dateDesc(b.lastDate, a.lastDate);
+  });
+  else if(sortBy==='alpha') data.sort((a,b)=>a.s.name.localeCompare(b.s.name));
+
+  // Update KPIs
+  const attempted = data.filter(d=>d.totalQ>0).length;
+  const active = data.filter(d=>d.status==='active').length;
+  const neglected = data.filter(d=>d.status==='never'||d.status==='neglected').length;
+  const best = data.filter(d=>d.totalQ>0).sort((a,b)=>b.totalQ-a.totalQ)[0];
+
+  document.getElementById('rpt-attempted').textContent = attempted;
+  document.getElementById('rpt-total-subjects').textContent = subjects.length;
+  document.getElementById('rpt-active').textContent = active;
+  document.getElementById('rpt-neglected').textContent = neglected;
+  document.getElementById('rpt-best').textContent = best ? best.s.name : '—';
+
+  // Status colors
+  const statusColor = {
+    active: 'var(--color-success)',
+    idle: 'var(--color-warning)',
+    neglected: 'var(--color-error)',
+    never: 'var(--color-text-faint)'
+  };
+  const statusLabel = {
+    active: '🟢 Active',
+    idle: '🟡 Idle',
+    neglected: '🔴 Neglected',
+    never: '⚫ Never attempted'
+  };
+  const statusBg = {
+    active: 'var(--color-success-highlight)',
+    idle: 'var(--color-warning-highlight)',
+    neglected: 'var(--color-error-highlight)',
+    never: 'var(--color-surface-dynamic)'
+  };
+
+  // Render cards
+  const cardsEl = document.getElementById('rpt-cards');
+  if(!data.length){
+    cardsEl.innerHTML='<div class="empty"><p>No subjects found.</p></div>';
+    return;
+  }
+
+  cardsEl.innerHTML = data.map(d => {
+    const ep = d.diffTotal>0 ? Math.round(d.easy/d.diffTotal*100) : 0;
+    const mp = d.diffTotal>0 ? Math.round(d.medium/d.diffTotal*100) : 0;
+    const hp = d.diffTotal>0 ? Math.round(d.hard/d.diffTotal*100) : 0;
+
+    const lastStudiedText = d.lastDate
+      ? toDisplay(d.lastDate) + ' (' + (d.daysSince===0 ? 'today' : d.daysSince===1 ? 'yesterday' : d.daysSince+' days ago') + ')'
+      : 'Never studied';
+
+    const examTags = d.s.exams.map(e =>
+      `<span class="badge ${e==='GATE'?'badge-gate':'badge-ese'}">${e}</span>`
+    ).join('');
+
+    return `
+    <div class="section-card" style="margin-bottom:var(--space-4);border-left:3px solid ${d.s.color};border-top:1px solid var(--color-border);border-right:1px solid var(--color-border);border-bottom:1px solid var(--color-border)">
+      <div class="section-header" style="margin-bottom:var(--space-3)">
+        <div style="display:flex;align-items:center;gap:var(--space-3)">
+          <div style="width:10px;height:10px;border-radius:50%;background:${d.s.color};flex-shrink:0"></div>
+          <div class="section-title">${d.s.name}</div>
+          <div style="display:flex;gap:var(--space-1)">${examTags}</div>
+        </div>
+        <span style="font-size:var(--text-xs);font-weight:600;padding:2px 10px;border-radius:var(--radius-full);background:${statusBg[d.status]};color:${statusColor[d.status]}">
+          ${statusLabel[d.status]}
+        </span>
+      </div>
+
+      ${d.totalQ === 0 ?
+        `<p style="font-size:var(--text-sm);color:var(--color-text-faint);padding:var(--space-3) 0">No logs yet for this subject.</p>`
+      :
+        `<!-- Stats row -->
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-5);margin-bottom:var(--space-4)">
+          <div style="text-align:center">
+            <div style="font-size:var(--text-lg);font-weight:700;color:${d.s.color}">${d.totalQ}</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted)">Total Qs</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:var(--text-lg);font-weight:700;color:var(--color-text)">${d.sessions}</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted)">Sessions</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:var(--text-lg);font-weight:700;color:var(--color-gold)">${d.avgTime}</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-muted)">Avg min/Q</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:var(--text-sm);font-weight:600;color:var(--color-text-muted)">${lastStudiedText}</div>
+            <div style="font-size:var(--text-xs);color:var(--color-text-faint)">Last studied</div>
+          </div>
+        </div>
+
+        <!-- Difficulty breakdown -->
+        <div style="margin-bottom:var(--space-4)">
+          <div style="font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);margin-bottom:var(--space-2)">DIFFICULTY BREAKDOWN</div>
+          ${d.diffTotal>0 ?
+            `<div style="height:8px;background:var(--color-surface-dynamic);border-radius:var(--radius-full);overflow:hidden;display:flex;margin-bottom:var(--space-1)">
+              <div style="width:${ep}%;background:var(--color-success)"></div>
+              <div style="width:${mp}%;background:var(--color-warning)"></div>
+              <div style="width:${hp}%;background:var(--color-error)"></div>
+            </div>
+            <div style="display:flex;gap:var(--space-4)">
+              <span style="font-size:var(--text-xs);color:var(--color-success)">Easy: ${d.easy} (${ep}%)</span>
+              <span style="font-size:var(--text-xs);color:var(--color-warning)">Medium: ${d.medium} (${mp}%)</span>
+              <span style="font-size:var(--text-xs);color:var(--color-error)">Hard: ${d.hard} (${hp}%)</span>
+            </div>`
+          : `<p style="font-size:var(--text-xs);color:var(--color-text-faint)">No difficulty breakdown logged yet.</p>`}
+        </div>
+
+        <!-- GATE vs ESE + Question type -->
+        <div style="display:flex;gap:var(--space-6);flex-wrap:wrap">
+          <div>
+            <div style="font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);margin-bottom:var(--space-2)">EXAM SPLIT</div>
+            <div style="display:flex;gap:var(--space-4)">
+              <span style="font-size:var(--text-xs);color:var(--color-primary)">GATE: <strong>${d.gateQ}</strong></span>
+              <span style="font-size:var(--text-xs);color:var(--color-orange)">ESE: <strong>${d.eseQ}</strong></span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);font-weight:600;color:var(--color-text-muted);margin-bottom:var(--space-2)">QUESTION TYPE</div>
+            <div style="display:flex;gap:var(--space-4)">
+              <span style="font-size:var(--text-xs);color:var(--color-blue)">PYQ: <strong>${d.pyqQ}</strong></span>
+              <span style="font-size:var(--text-xs);color:var(--color-purple)">Practice: <strong>${d.practQ}</strong></span>
+              <span style="font-size:var(--text-xs);color:var(--color-text-muted)">Mixed: <strong>${d.mixQ}</strong></span>
+            </div>
+          </div>
+        </div>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function showToast(msg){const t=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3000);}
+</script>
+</body>
+</html>
