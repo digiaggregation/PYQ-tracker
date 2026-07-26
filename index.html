@@ -303,9 +303,10 @@ a,button,[role="button"],input,select,textarea{transition:color var(--transition
     <p class="page-subtitle">Overall GATE & ESE 2027 preparation progress</p>
   </div>
   <div class="kpi-grid">
-    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Total PYQs</div><div class="kpi-accent" style="background:var(--color-primary)"></div></div><div class="kpi-value" id="kpi-total">0</div><div class="kpi-sub">all sessions</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Total Questions</div><div class="kpi-accent" style="background:var(--color-primary)"></div></div><div class="kpi-value" id="kpi-total">0</div><div class="kpi-sub">all sessions</div></div>
     <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">GATE PYQs</div><div class="kpi-accent" style="background:var(--color-primary)"></div></div><div class="kpi-value" id="kpi-gate">0</div><div class="kpi-sub" id="kpi-gate-sub">0 sessions</div></div>
     <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">ESE PYQs</div><div class="kpi-accent" style="background:var(--color-orange)"></div></div><div class="kpi-value" id="kpi-ese">0</div><div class="kpi-sub" id="kpi-ese-sub">0 sessions</div></div>
+    <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Practice Qs</div><div class="kpi-accent" style="background:var(--color-purple)"></div></div><div class="kpi-value" id="kpi-practice">0</div><div class="kpi-sub" id="kpi-practice-sub">0 sessions</div></div>
     <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Avg Time/PYQ</div><div class="kpi-accent" style="background:var(--color-gold)"></div></div><div class="kpi-value" id="kpi-avg">—</div><div class="kpi-sub">minutes</div></div>
     <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Total Study Time</div><div class="kpi-accent" style="background:var(--color-success)"></div></div><div class="kpi-value" id="kpi-time">0m</div><div class="kpi-sub">logged</div></div>
     <div class="kpi-card"><div style="display:flex;justify-content:space-between"><div class="kpi-label">Sessions</div><div class="kpi-accent" style="background:var(--color-blue)"></div></div><div class="kpi-value" id="kpi-sess">0</div><div class="kpi-sub">total entries</div></div>
@@ -1139,16 +1140,21 @@ function clearHist(){
 function updateAll(){
   // KPIs
   const total=logs.reduce((a,l)=>a+l.count,0);
-  const gate=logs.filter(l=>l.exam==='GATE').reduce((a,l)=>a+l.count,0);
-  const ese=logs.filter(l=>l.exam==='ESE').reduce((a,l)=>a+l.count,0);
-  const gSess=logs.filter(l=>l.exam==='GATE').length;
-  const eSess=logs.filter(l=>l.exam==='ESE').length;
+  const gate  = logs.filter(l => l.exam === 'GATE' && l.qType === 'PYQ').reduce((a, l) => a + l.count, 0);
+  const ese   = logs.filter(l => l.exam === 'ESE'  && l.qType === 'PYQ').reduce((a, l) => a + l.count, 0);
+  const gSess = logs.filter(l => l.exam === 'GATE' && l.qType === 'PYQ').length;
+  const eSess = logs.filter(l => l.exam === 'ESE'  && l.qType === 'PYQ').length;
+  const practiceLogs = logs.filter(l => l.qType === 'Practice' || l.qType === 'Mixed');
+  const practiceCount = practiceLogs.reduce((a, l) => a + l.count, 0);
+  const practiceSess  = practiceLogs.length;
   const totTime=logs.reduce((a,l)=>a+l.time,0);
   const avg=total>0?(totTime/total).toFixed(2):'—';
   const tDisp=totTime>=60?(totTime/60).toFixed(1)+'h':totTime+'m';
   document.getElementById('kpi-total').textContent=total;
   document.getElementById('kpi-gate').textContent=gate;document.getElementById('kpi-gate-sub').textContent=gSess+' session'+(gSess!==1?'s':'');
   document.getElementById('kpi-ese').textContent=ese;document.getElementById('kpi-ese-sub').textContent=eSess+' session'+(eSess!==1?'s':'');
+  document.getElementById('kpi-practice').textContent = practiceCount;
+  document.getElementById('kpi-practice-sub').textContent = practiceSess + ' session' + (practiceSess !== 1 ? 's' : '');
   document.getElementById('kpi-avg').textContent=avg;
   document.getElementById('kpi-time').textContent=tDisp;
   document.getElementById('kpi-sess').textContent=logs.length;
